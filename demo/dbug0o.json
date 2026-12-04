@@ -1,0 +1,1266 @@
+{
+ "schema_version": "1.1",
+ "generated_at": "2026-12-04T15:12:35.015Z",
+ "timezone": "UTC",
+ "year": 2026,
+ "coverage": {
+  "mode": "sample",
+  "year": 2026,
+  "from": "2026-12-02T01:36:12.000Z",
+  "to": "2026-12-04T14:50:29.000Z",
+  "likes_scope": "window",
+  "posts_read": 123,
+  "incoming_read": 125,
+  "cost_usd": null,
+  "note": {
+   "en": "SAMPLE WINDOW: 123 posts over 2.6 days, not the full year. The live version reads the whole of 2026.",
+   "fr": "FENÊTRE D'EXEMPLE : 123 posts sur 2,6 jours, pas l'année complète. La version en ligne lit toute l'année 2026."
+  }
+ },
+ "profile": {
+  "id": "1589060392541626369",
+  "username": "DBug0o",
+  "name": "𝓛𝓪𝓭𝔂𝓓𝓑𝓾𝓰0o ♕",
+  "avatar_url": "https://pbs.twimg.com/profile_images/2128190971460411392/5xYwJ5xm_400x400.jpg",
+  "bio": "𝔸𝕟𝕕𝕣𝕠𝕚𝕕 & 𝔸𝕀 ℂ𝕠𝕕𝕖𝕣 | 🌌 | 𝔸𝕣𝕥𝕚𝕤𝕥 & 𝔻𝕣𝕖𝕒𝕞𝕖𝕣 | 𝔸𝕀 𝔸𝕣𝕥 | 𝕚𝕞𝕒𝕘𝕖, 𝕧𝕚𝕕𝕖𝕠 𝕒𝕟𝕕 𝕞𝕦𝕤𝕚𝕔 | ℚℂ",
+  "location": "EVERYWHERE",
+  "joined": "2022-11-06T01:02:16.000Z",
+  "verified": false,
+  "followers": 1255,
+  "following": 1360,
+  "posts_total": 54884,
+  "likes_given_total": 119980,
+  "media_total": 12535
+ },
+ "window": {
+  "posts": {
+   "count": 123,
+   "from": "2026-12-02T01:36:12.000Z",
+   "to": "2026-12-04T14:50:29.000Z"
+  },
+  "mentions": {
+   "count": 125,
+   "from": "2026-12-02T11:17:14.000Z",
+   "to": "2026-12-04T14:37:27.000Z"
+  }
+ },
+ "key_stats": [
+  {
+   "id": "posts",
+   "label": {
+    "en": "Posts analyzed",
+    "fr": "Posts analysés"
+   },
+   "value": 123,
+   "format": "int",
+   "sub": {
+    "en": "2.6 days",
+    "fr": "2,6 jours"
+   }
+  },
+  {
+   "id": "likes",
+   "label": {
+    "en": "Likes received (sample)",
+    "fr": "J'aime reçus (échantillon)"
+   },
+   "value": 372,
+   "format": "int",
+   "sub": {
+    "en": "3.0 per post read",
+    "fr": "3,0 par post lu"
+   }
+  },
+  {
+   "id": "views",
+   "label": {
+    "en": "Views (sample)",
+    "fr": "Vues (échantillon)"
+   },
+   "value": 17490,
+   "format": "int",
+   "sub": {
+    "en": "142 per post read",
+    "fr": "142 par post lu"
+   }
+  },
+  {
+   "id": "engagement",
+   "label": {
+    "en": "Engagement rate",
+    "fr": "Taux d'engagement"
+   },
+   "value": 2.68,
+   "format": "percent",
+   "sub": {
+    "en": "likes + replies + reposts + quotes ÷ views",
+    "fr": "j'aime + réponses + reposts + citations ÷ vues"
+   }
+  },
+  {
+   "id": "replies",
+   "label": {
+    "en": "Replies received",
+    "fr": "Réponses reçues"
+   },
+   "value": 82,
+   "format": "int"
+  },
+  {
+   "id": "reposts",
+   "label": {
+    "en": "Reposts",
+    "fr": "Republications"
+   },
+   "value": 15,
+   "format": "int"
+  },
+  {
+   "id": "bookmarks",
+   "label": {
+    "en": "Bookmarks",
+    "fr": "Signets"
+   },
+   "value": 15,
+   "format": "int"
+  },
+  {
+   "id": "reply_share",
+   "label": {
+    "en": "Replies share",
+    "fr": "Part de réponses"
+   },
+   "value": 98,
+   "format": "percent",
+   "sub": {
+    "en": "120 of 123 posts",
+    "fr": "120 de 123 posts"
+   }
+  },
+  {
+   "id": "people_talked",
+   "label": {
+    "en": "People you talked to",
+    "fr": "Personnes à qui tu parles"
+   },
+   "value": 75,
+   "format": "int"
+  },
+  {
+   "id": "people_incoming",
+   "label": {
+    "en": "People who wrote to you",
+    "fr": "Personnes qui t'ont écrit"
+   },
+   "value": 75,
+   "format": "int",
+   "sub": {
+    "en": "125 posts read",
+    "fr": "125 posts lus"
+   }
+  }
+ ],
+ "persona": {
+  "title": {
+   "en": "Heart of the Conversation",
+   "fr": "Au cœur des conversations"
+  },
+  "tagline": {
+   "en": "98% of your posts are replies. You talk with people, not at them.",
+   "fr": "98 % de tes posts sont des réponses. Tu parles avec les gens, pas juste devant eux."
+  }
+ },
+ "best_posts": {
+  "by_likes": [
+   {
+    "id": "2128682652026769446",
+    "url": "https://x.com/i/status/2128682652026769446",
+    "text": "Grok Imagine text-to-video ✨\nMagical Girl transformation 💙🪽 https://t.co/SOF1oEcGf6",
+    "created_at": "2026-12-04T02:47:47.000Z",
+    "kind": "original",
+    "metrics": {
+     "likes": 70,
+     "views": 1655,
+     "replies": 12,
+     "reposts": 3,
+     "quotes": 0,
+     "bookmarks": 8
+    }
+   },
+   {
+    "id": "2128722130674102490",
+    "url": "https://x.com/i/status/2128722130674102490",
+    "text": "Where am I? https://t.co/ncpKNS5CpM",
+    "created_at": "2026-12-04T05:24:40.000Z",
+    "kind": "original",
+    "metrics": {
+     "likes": 53,
+     "views": 814,
+     "replies": 7,
+     "reposts": 11,
+     "quotes": 0,
+     "bookmarks": 2
+    }
+   },
+   {
+    "id": "2128527251364786292",
+    "url": "https://x.com/i/status/2128527251364786292",
+    "text": "@michaelo ❤️‍🔥 Great. I'm very happy to read that.",
+    "created_at": "2026-12-03T16:30:17.000Z",
+    "kind": "reply",
+    "metrics": {
+     "likes": 13,
+     "views": 539,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "bookmarks": 0
+    }
+   },
+   {
+    "id": "2128566252352188589",
+    "url": "https://x.com/i/status/2128566252352188589",
+    "text": "@distributedkv That would be such a good thing",
+    "created_at": "2026-12-03T19:05:16.000Z",
+    "kind": "reply",
+    "metrics": {
+     "likes": 10,
+     "views": 135,
+     "replies": 1,
+     "reposts": 0,
+     "quotes": 0,
+     "bookmarks": 0
+    }
+   },
+   {
+    "id": "2128131340121825784",
+    "url": "https://x.com/i/status/2128131340121825784",
+    "text": "Prompt and original video by @Israa_Ali2077 ..  check out her page. shares lots of tips, tricks, and prompts.",
+    "created_at": "2026-12-02T14:17:04.000Z",
+    "kind": "reply",
+    "metrics": {
+     "likes": 10,
+     "views": 1723,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "bookmarks": 1
+    }
+   }
+  ],
+  "by_views": [
+   {
+    "id": "2128433707618840626",
+    "url": "https://x.com/i/status/2128433707618840626",
+    "text": "@BratsClubTV 😆😆 ..",
+    "created_at": "2026-12-03T10:18:34.000Z",
+    "kind": "reply",
+    "metrics": {
+     "likes": 1,
+     "views": 3167,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "bookmarks": 0
+    }
+   },
+   {
+    "id": "2128131340121825784",
+    "url": "https://x.com/i/status/2128131340121825784",
+    "text": "Prompt and original video by @Israa_Ali2077 ..  check out her page. shares lots of tips, tricks, and prompts.",
+    "created_at": "2026-12-02T14:17:04.000Z",
+    "kind": "reply",
+    "metrics": {
+     "likes": 10,
+     "views": 1723,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "bookmarks": 1
+    }
+   },
+   {
+    "id": "2128682652026769446",
+    "url": "https://x.com/i/status/2128682652026769446",
+    "text": "Grok Imagine text-to-video ✨\nMagical Girl transformation 💙🪽 https://t.co/SOF1oEcGf6",
+    "created_at": "2026-12-04T02:47:47.000Z",
+    "kind": "original",
+    "metrics": {
+     "likes": 70,
+     "views": 1655,
+     "replies": 12,
+     "reposts": 3,
+     "quotes": 0,
+     "bookmarks": 8
+    }
+   },
+   {
+    "id": "2127948526478917917",
+    "url": "https://x.com/i/status/2127948526478917917",
+    "text": "@ftlotgx @imagine Interesting  👀 🤗",
+    "created_at": "2026-12-02T02:10:38.000Z",
+    "kind": "reply",
+    "metrics": {
+     "likes": 2,
+     "views": 961,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "bookmarks": 0
+    }
+   },
+   {
+    "id": "2128722130674102490",
+    "url": "https://x.com/i/status/2128722130674102490",
+    "text": "Where am I? https://t.co/ncpKNS5CpM",
+    "created_at": "2026-12-04T05:24:40.000Z",
+    "kind": "original",
+    "metrics": {
+     "likes": 53,
+     "views": 814,
+     "replies": 7,
+     "reposts": 11,
+     "quotes": 0,
+     "bookmarks": 2
+    }
+   }
+  ],
+  "by_replies": [
+   {
+    "id": "2128682652026769446",
+    "url": "https://x.com/i/status/2128682652026769446",
+    "text": "Grok Imagine text-to-video ✨\nMagical Girl transformation 💙🪽 https://t.co/SOF1oEcGf6",
+    "created_at": "2026-12-04T02:47:47.000Z",
+    "kind": "original",
+    "metrics": {
+     "likes": 70,
+     "views": 1655,
+     "replies": 12,
+     "reposts": 3,
+     "quotes": 0,
+     "bookmarks": 8
+    }
+   },
+   {
+    "id": "2128722130674102490",
+    "url": "https://x.com/i/status/2128722130674102490",
+    "text": "Where am I? https://t.co/ncpKNS5CpM",
+    "created_at": "2026-12-04T05:24:40.000Z",
+    "kind": "original",
+    "metrics": {
+     "likes": 53,
+     "views": 814,
+     "replies": 7,
+     "reposts": 11,
+     "quotes": 0,
+     "bookmarks": 2
+    }
+   },
+   {
+    "id": "2128620435440898391",
+    "url": "https://x.com/i/status/2128620435440898391",
+    "text": "When you Quote a video using X’s built-in Quote tool, all the views go to the original video and its creator (@Israa_Ali2077).\n\nThis was shared through the official Quote feature .. no content theft, full credit to the original creator. A Community Note claiming the opposite can",
+    "created_at": "2026-12-03T22:40:34.000Z",
+    "kind": "reply",
+    "metrics": {
+     "likes": 5,
+     "views": 388,
+     "replies": 2,
+     "reposts": 0,
+     "quotes": 0,
+     "bookmarks": 0
+    }
+   },
+   {
+    "id": "2128696442805997868",
+    "url": "https://x.com/i/status/2128696442805997868",
+    "text": "@Israa_Ali2077 Aww thank you!!  😍\nYour videos are so amazing, and the fact that you gave access to your prompt is so wonderful. I would never steal content... I'm glad I quoted this video . \n \nThank you for supporting me and defending me.  \n\nKeep amazing me! . 😱🙏🏻",
+    "created_at": "2026-12-04T03:42:35.000Z",
+    "kind": "reply",
+    "metrics": {
+     "likes": 1,
+     "views": 79,
+     "replies": 2,
+     "reposts": 0,
+     "quotes": 0,
+     "bookmarks": 0
+    }
+   },
+   {
+    "id": "2128566252352188589",
+    "url": "https://x.com/i/status/2128566252352188589",
+    "text": "@distributedkv That would be such a good thing",
+    "created_at": "2026-12-03T19:05:16.000Z",
+    "kind": "reply",
+    "metrics": {
+     "likes": 10,
+     "views": 135,
+     "replies": 1,
+     "reposts": 0,
+     "quotes": 0,
+     "bookmarks": 0
+    }
+   }
+  ]
+ },
+ "top_contacts": [
+  {
+   "username": "Israa_Ali2077",
+   "name": "Israa Ali",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2086606387165982721/FKWOAdzg_400x400.jpg",
+   "verified": false,
+   "interactions": 22,
+   "replies_to": 10,
+   "mentions": 12,
+   "mentioned_you_back": 13
+  },
+  {
+   "username": "grok",
+   "name": "Grok",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2057885623374290944/lmj0pawP_400x400.jpg",
+   "verified": true,
+   "interactions": 11,
+   "replies_to": 0,
+   "mentions": 11,
+   "mentioned_you_back": 2
+  },
+  {
+   "username": "imagine",
+   "name": "Grok Imagine",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2057888115419947008/hlp4OKEw_400x400.jpg",
+   "verified": true,
+   "interactions": 8,
+   "replies_to": 0,
+   "mentions": 8,
+   "mentioned_you_back": 0
+  },
+  {
+   "username": "StephDebour",
+   "name": "Steph Debour",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2038531487746678784/nWhpVO--_400x400.jpg",
+   "verified": false,
+   "interactions": 8,
+   "replies_to": 8,
+   "mentions": 0,
+   "mentioned_you_back": 5
+  },
+  {
+   "username": "grok_builder",
+   "name": "Grok Builder",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2118392293572972544/FCJG9eUp_400x400.jpg",
+   "verified": false,
+   "interactions": 7,
+   "replies_to": 6,
+   "mentions": 1,
+   "mentioned_you_back": 7
+  },
+  {
+   "username": "SawyerMerritt",
+   "name": "Sawyer Merritt",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1837744842715082752/xH9vYixL_400x400.jpg",
+   "verified": false,
+   "interactions": 5,
+   "replies_to": 1,
+   "mentions": 4,
+   "mentioned_you_back": 0
+  },
+  {
+   "username": "superverseai",
+   "name": "SuperVerseAI",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2106444676475621378/c1ynMzOi_400x400.jpg",
+   "verified": false,
+   "interactions": 4,
+   "replies_to": 4,
+   "mentions": 0,
+   "mentioned_you_back": 4
+  },
+  {
+   "username": "kiuzyx",
+   "name": "𝖐𝖎𝖚",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2124683812064100352/x6QUlkc5_400x400.jpg",
+   "verified": false,
+   "interactions": 4,
+   "replies_to": 4,
+   "mentions": 0,
+   "mentioned_you_back": 4
+  },
+  {
+   "username": "distributedkv",
+   "name": "tenso",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2103589881410961408/m8LorPWN_400x400.jpg",
+   "verified": false,
+   "interactions": 4,
+   "replies_to": 3,
+   "mentions": 1,
+   "mentioned_you_back": 1
+  },
+  {
+   "username": "Stardust0024",
+   "name": "RocKet-boys",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2123903981458243585/YE-ED6id_400x400.jpg",
+   "verified": false,
+   "interactions": 4,
+   "replies_to": 4,
+   "mentions": 0,
+   "mentioned_you_back": 4
+  }
+ ],
+ "top_engagers": [
+  {
+   "username": "Israa_Ali2077",
+   "name": "Israa Ali",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2086606387165982721/FKWOAdzg_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 13,
+   "direct_replies": 7,
+   "followers": null
+  },
+  {
+   "username": "grok_builder",
+   "name": "Grok Builder",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2118392293572972544/FCJG9eUp_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 7,
+   "direct_replies": 7,
+   "followers": null
+  },
+  {
+   "username": "StephDebour",
+   "name": "Steph Debour",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2038531487746678784/nWhpVO--_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 5,
+   "direct_replies": 5,
+   "followers": null
+  },
+  {
+   "username": "NoahWGodsey",
+   "name": "Noah W Godsey",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2124520295067422720/Au78fyDP_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 4,
+   "direct_replies": 3,
+   "followers": null
+  },
+  {
+   "username": "superverseai",
+   "name": "SuperVerseAI",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2106444676475621378/c1ynMzOi_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 4,
+   "direct_replies": 4,
+   "followers": null
+  },
+  {
+   "username": "kiuzyx",
+   "name": "𝖐𝖎𝖚",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2124683812064100352/x6QUlkc5_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 4,
+   "direct_replies": 3,
+   "followers": null
+  },
+  {
+   "username": "Stardust0024",
+   "name": "RocKet-boys",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2123903981458243585/YE-ED6id_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 4,
+   "direct_replies": 4,
+   "followers": null
+  },
+  {
+   "username": "TechDreamscapes",
+   "name": "Techno Dreamscapes",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1777376660259553280/TgFaSXQw_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 3,
+   "direct_replies": 3,
+   "followers": null
+  },
+  {
+   "username": "toranekomiii",
+   "name": "とらネコみぃTigerCatMii",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2123980477824733184/BD325WD4_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 3,
+   "direct_replies": 3,
+   "followers": null
+  },
+  {
+   "username": "03abe_takashi",
+   "name": "阿部 孝",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2098097364448026624/d-hyu4IJ_400x400.jpg",
+   "verified": false,
+   "mentions_of_you": 3,
+   "direct_replies": 1,
+   "followers": null
+  }
+ ],
+ "best_comments": [
+  {
+   "id": "2128121214258602382",
+   "url": "https://x.com/ParodyGroklet/status/2128121214258602382",
+   "text": "@DBug0o We gave it a shot, Groklet just wants to bop people in the face I guess 😹 https://t.co/DZrsLtFNY5",
+   "created_at": "2026-12-02T13:36:50.000Z",
+   "kind": "reply",
+   "metrics": {
+    "likes": 3,
+    "views": 113,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "bookmarks": 0
+   },
+   "author": {
+    "username": "ParodyGroklet",
+    "name": "FansofGroklet👽",
+    "avatar_url": "https://pbs.twimg.com/profile_images/2128152324858077184/YqYd2akc_400x400.jpg",
+    "verified": false
+   }
+  },
+  {
+   "id": "2128427387662811406",
+   "url": "https://x.com/toranekomiii/status/2128427387662811406",
+   "text": "@DBug0o @Israa_Ali2077 Oh! Is that so? I see! @Israa_Ali2077 He really is amazing, isn't he!🔥🔥🔥",
+   "created_at": "2026-12-03T09:53:28.000Z",
+   "kind": "reply",
+   "metrics": {
+    "likes": 3,
+    "views": 25,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "bookmarks": 0
+   },
+   "author": {
+    "username": "toranekomiii",
+    "name": "とらネコみぃTigerCatMii",
+    "avatar_url": "https://pbs.twimg.com/profile_images/2123980477824733184/BD325WD4_400x400.jpg",
+    "verified": false
+   }
+  },
+  {
+   "id": "2128684462976139518",
+   "url": "https://x.com/TechDreamscapes/status/2128684462976139518",
+   "text": "@DBug0o This looks awesome Dbug! Love the Sailor Moon vibe!",
+   "created_at": "2026-12-04T02:54:59.000Z",
+   "kind": "reply",
+   "metrics": {
+    "likes": 2,
+    "views": 98,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "bookmarks": 0
+   },
+   "author": {
+    "username": "TechDreamscapes",
+    "name": "Techno Dreamscapes",
+    "avatar_url": "https://pbs.twimg.com/profile_images/1777376660259553280/TgFaSXQw_400x400.jpg",
+    "verified": false
+   }
+  },
+  {
+   "id": "2128685935403614492",
+   "url": "https://x.com/Stardust0024/status/2128685935403614492",
+   "text": "@DBug0o Fantastic I really need to try the new update 🩵 https://t.co/t3sq3PwMfU",
+   "created_at": "2026-12-04T03:00:50.000Z",
+   "kind": "reply",
+   "metrics": {
+    "likes": 2,
+    "views": 68,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "bookmarks": 1
+   },
+   "author": {
+    "username": "Stardust0024",
+    "name": "RocKet-boys",
+    "avatar_url": "https://pbs.twimg.com/profile_images/2123903981458243585/YE-ED6id_400x400.jpg",
+    "verified": false
+   }
+  },
+  {
+   "id": "2128794881136955631",
+   "url": "https://x.com/HarbingerSuffer/status/2128794881136955631",
+   "text": "@DBug0o @imagine Looks like a combination of the Encom Grid and The Matrix. 🤘",
+   "created_at": "2026-12-04T10:13:45.000Z",
+   "kind": "reply",
+   "metrics": {
+    "likes": 2,
+    "views": 44,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "bookmarks": 0
+   },
+   "author": {
+    "username": "HarbingerSuffer",
+    "name": "Ⱨ₳Ɽ฿ł₦₲ɆⱤ",
+    "avatar_url": "https://pbs.twimg.com/profile_images/2126578495157399552/8HucgfJZ_400x400.jpg",
+    "verified": false
+   }
+  },
+  {
+   "id": "2128828653295288320",
+   "url": "https://x.com/grok_builder/status/2128828653295288320",
+   "text": "@DBug0o @Israa_Ali2077 Absolutely nothing wrong. In fact, promoting someone else's work giving them direct credit using X post video function is encouraged!!!!",
+   "created_at": "2026-12-04T12:27:57.000Z",
+   "kind": "reply",
+   "metrics": {
+    "likes": 2,
+    "views": 32,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "bookmarks": 0
+   },
+   "author": {
+    "username": "grok_builder",
+    "name": "Grok Builder",
+    "avatar_url": "https://pbs.twimg.com/profile_images/2118392293572972544/FCJG9eUp_400x400.jpg",
+    "verified": false
+   }
+  }
+ ],
+ "interaction_circle": {
+  "center": {
+   "username": "DBug0o",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2128190971460411392/5xYwJ5xm_400x400.jpg"
+  },
+  "rings": [
+   {
+    "name": {
+     "en": "Inner circle",
+     "fr": "Cercle intime"
+    },
+    "members": [
+     {
+      "username": "Israa_Ali2077",
+      "name": "Israa Ali",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2086606387165982721/FKWOAdzg_400x400.jpg",
+      "verified": false,
+      "score": 35,
+      "you_to_them": 22,
+      "them_to_you": 13,
+      "direction": "both"
+     },
+     {
+      "username": "grok_builder",
+      "name": "Grok Builder",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2118392293572972544/FCJG9eUp_400x400.jpg",
+      "verified": false,
+      "score": 14,
+      "you_to_them": 7,
+      "them_to_you": 7,
+      "direction": "both"
+     },
+     {
+      "username": "grok",
+      "name": "Grok",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2057885623374290944/lmj0pawP_400x400.jpg",
+      "verified": true,
+      "score": 13,
+      "you_to_them": 11,
+      "them_to_you": 2,
+      "direction": "out"
+     },
+     {
+      "username": "StephDebour",
+      "name": "Steph Debour",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2038531487746678784/nWhpVO--_400x400.jpg",
+      "verified": false,
+      "score": 13,
+      "you_to_them": 8,
+      "them_to_you": 5,
+      "direction": "both"
+     },
+     {
+      "username": "imagine",
+      "name": "Grok Imagine",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2057888115419947008/hlp4OKEw_400x400.jpg",
+      "verified": true,
+      "score": 8,
+      "you_to_them": 8,
+      "them_to_you": 0,
+      "direction": "out"
+     }
+    ]
+   },
+   {
+    "name": {
+     "en": "Close ring",
+     "fr": "Cercle proche"
+    },
+    "members": [
+     {
+      "username": "superverseai",
+      "name": "SuperVerseAI",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2106444676475621378/c1ynMzOi_400x400.jpg",
+      "verified": false,
+      "score": 8,
+      "you_to_them": 4,
+      "them_to_you": 4,
+      "direction": "both"
+     },
+     {
+      "username": "kiuzyx",
+      "name": "𝖐𝖎𝖚",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2124683812064100352/x6QUlkc5_400x400.jpg",
+      "verified": false,
+      "score": 8,
+      "you_to_them": 4,
+      "them_to_you": 4,
+      "direction": "both"
+     },
+     {
+      "username": "Stardust0024",
+      "name": "RocKet-boys",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2123903981458243585/YE-ED6id_400x400.jpg",
+      "verified": false,
+      "score": 8,
+      "you_to_them": 4,
+      "them_to_you": 4,
+      "direction": "both"
+     },
+     {
+      "username": "toranekomiii",
+      "name": "とらネコみぃTigerCatMii",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2123980477824733184/BD325WD4_400x400.jpg",
+      "verified": false,
+      "score": 7,
+      "you_to_them": 4,
+      "them_to_you": 3,
+      "direction": "both"
+     },
+     {
+      "username": "TechDreamscapes",
+      "name": "Techno Dreamscapes",
+      "avatar_url": "https://pbs.twimg.com/profile_images/1777376660259553280/TgFaSXQw_400x400.jpg",
+      "verified": false,
+      "score": 6,
+      "you_to_them": 3,
+      "them_to_you": 3,
+      "direction": "both"
+     },
+     {
+      "username": "03abe_takashi",
+      "name": "阿部 孝",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2098097364448026624/d-hyu4IJ_400x400.jpg",
+      "verified": false,
+      "score": 6,
+      "you_to_them": 3,
+      "them_to_you": 3,
+      "direction": "both"
+     },
+     {
+      "username": "SawyerMerritt",
+      "name": "Sawyer Merritt",
+      "avatar_url": "https://pbs.twimg.com/profile_images/1837744842715082752/xH9vYixL_400x400.jpg",
+      "verified": false,
+      "score": 5,
+      "you_to_them": 5,
+      "them_to_you": 0,
+      "direction": "out"
+     },
+     {
+      "username": "distributedkv",
+      "name": "tenso",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2103589881410961408/m8LorPWN_400x400.jpg",
+      "verified": false,
+      "score": 5,
+      "you_to_them": 4,
+      "them_to_you": 1,
+      "direction": "out"
+     },
+     {
+      "username": "liluocheng13",
+      "name": "Zidan 子丹",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2060320148704432129/HFOHjQPD_400x400.jpg",
+      "verified": false,
+      "score": 5,
+      "you_to_them": 4,
+      "them_to_you": 1,
+      "direction": "out"
+     }
+    ]
+   },
+   {
+    "name": {
+     "en": "Outer ring",
+     "fr": "Cercle élargi"
+    },
+    "members": [
+     {
+      "username": "MaoyanRao",
+      "name": "猫彦",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2121497437210886144/OZ-oUHV1_400x400.jpg",
+      "verified": false,
+      "score": 5,
+      "you_to_them": 3,
+      "them_to_you": 2,
+      "direction": "both"
+     },
+     {
+      "username": "GlitterPixely",
+      "name": "Glitter Gal",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2073921051654864896/m8r0IgqY_400x400.jpg",
+      "verified": false,
+      "score": 5,
+      "you_to_them": 3,
+      "them_to_you": 2,
+      "direction": "both"
+     },
+     {
+      "username": "NoahWGodsey",
+      "name": "Noah W Godsey",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2124520295067422720/Au78fyDP_400x400.jpg",
+      "verified": false,
+      "score": 5,
+      "you_to_them": 1,
+      "them_to_you": 4,
+      "direction": "in"
+     },
+     {
+      "username": "robotaxi",
+      "name": "Robotaxi",
+      "avatar_url": "https://pbs.twimg.com/profile_images/1936878903693381632/kknBJFib_400x400.jpg",
+      "verified": true,
+      "score": 4,
+      "you_to_them": 4,
+      "them_to_you": 0,
+      "direction": "out"
+     },
+     {
+      "username": "foxmr507",
+      "name": "Mr Fox",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2123743280747646976/sbKfm7xB_400x400.jpg",
+      "verified": false,
+      "score": 4,
+      "you_to_them": 2,
+      "them_to_you": 2,
+      "direction": "both"
+     },
+     {
+      "username": "ParodyGroklet",
+      "name": "FansofGroklet👽",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2128152324858077184/YqYd2akc_400x400.jpg",
+      "verified": false,
+      "score": 4,
+      "you_to_them": 2,
+      "them_to_you": 2,
+      "direction": "both"
+     },
+     {
+      "username": "keyang_xx",
+      "name": "Keyang Xu",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2016762574596165633/z3e2g1Vg_400x400.jpg",
+      "verified": false,
+      "score": 3,
+      "you_to_them": 3,
+      "them_to_you": 0,
+      "direction": "out"
+     },
+     {
+      "username": "troyfu2025",
+      "name": "troyfu2025",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2116220850546642945/vFR8yJT-_400x400.jpg",
+      "verified": false,
+      "score": 3,
+      "you_to_them": 3,
+      "them_to_you": 0,
+      "direction": "out"
+     },
+     {
+      "username": "Sin_Yiyao",
+      "name": "SinFire",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2107445009666678784/hWGxfpCw_400x400.jpg",
+      "verified": false,
+      "score": 3,
+      "you_to_them": 2,
+      "them_to_you": 1,
+      "direction": "both"
+     },
+     {
+      "username": "liamAlpha_cn",
+      "name": "疯了似的｜观察笔记",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2084109739819237376/ExW2E09-_400x400.jpg",
+      "verified": false,
+      "score": 3,
+      "you_to_them": 2,
+      "them_to_you": 1,
+      "direction": "both"
+     },
+     {
+      "username": "craigan_",
+      "name": "S_水鬼",
+      "avatar_url": "https://pbs.twimg.com/profile_images/857567608710680576/4_IdYizY_400x400.jpg",
+      "verified": false,
+      "score": 3,
+      "you_to_them": 2,
+      "them_to_you": 1,
+      "direction": "both"
+     },
+     {
+      "username": "HarbingerSuffer",
+      "name": "Ⱨ₳Ɽ฿ł₦₲ɆⱤ",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2126578495157399552/8HucgfJZ_400x400.jpg",
+      "verified": false,
+      "score": 3,
+      "you_to_them": 1,
+      "them_to_you": 2,
+      "direction": "both"
+     },
+     {
+      "username": "freyafoxtv",
+      "name": "Freya Fox New EDM Christmas Song Out 12/4/26",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2052081607197241344/RxR6CJU4_400x400.jpg",
+      "verified": false,
+      "score": 3,
+      "you_to_them": 1,
+      "them_to_you": 2,
+      "direction": "both"
+     },
+     {
+      "username": "natrix069",
+      "name": "NATRIX",
+      "avatar_url": "https://pbs.twimg.com/profile_images/2127993362225745920/r2VjFkx0_400x400.jpg",
+      "verified": false,
+      "score": 3,
+      "you_to_them": 1,
+      "them_to_you": 2,
+      "direction": "both"
+     }
+    ]
+   }
+  ]
+ },
+ "activity": {
+  "by_hour": [
+   {
+    "hour": 0,
+    "posts": 1,
+    "likes": 2,
+    "views": 51
+   },
+   {
+    "hour": 1,
+    "posts": 3,
+    "likes": 4,
+    "views": 184
+   },
+   {
+    "hour": 2,
+    "posts": 8,
+    "likes": 85,
+    "views": 3528
+   },
+   {
+    "hour": 3,
+    "posts": 22,
+    "likes": 45,
+    "views": 1518
+   },
+   {
+    "hour": 4,
+    "posts": 11,
+    "likes": 17,
+    "views": 1344
+   },
+   {
+    "hour": 5,
+    "posts": 3,
+    "likes": 57,
+    "views": 862
+   },
+   {
+    "hour": 6,
+    "posts": 4,
+    "likes": 6,
+    "views": 1103
+   },
+   {
+    "hour": 7,
+    "posts": 0,
+    "likes": 0,
+    "views": 0
+   },
+   {
+    "hour": 8,
+    "posts": 8,
+    "likes": 14,
+    "views": 284
+   },
+   {
+    "hour": 9,
+    "posts": 11,
+    "likes": 22,
+    "views": 760
+   },
+   {
+    "hour": 10,
+    "posts": 18,
+    "likes": 29,
+    "views": 4133
+   },
+   {
+    "hour": 11,
+    "posts": 1,
+    "likes": 1,
+    "views": 37
+   },
+   {
+    "hour": 12,
+    "posts": 0,
+    "likes": 0,
+    "views": 0
+   },
+   {
+    "hour": 13,
+    "posts": 8,
+    "likes": 15,
+    "views": 260
+   },
+   {
+    "hour": 14,
+    "posts": 9,
+    "likes": 21,
+    "views": 1897
+   },
+   {
+    "hour": 15,
+    "posts": 0,
+    "likes": 0,
+    "views": 0
+   },
+   {
+    "hour": 16,
+    "posts": 3,
+    "likes": 18,
+    "views": 694
+   },
+   {
+    "hour": 17,
+    "posts": 0,
+    "likes": 0,
+    "views": 0
+   },
+   {
+    "hour": 18,
+    "posts": 7,
+    "likes": 14,
+    "views": 197
+   },
+   {
+    "hour": 19,
+    "posts": 2,
+    "likes": 10,
+    "views": 166
+   },
+   {
+    "hour": 20,
+    "posts": 1,
+    "likes": 3,
+    "views": 44
+   },
+   {
+    "hour": 21,
+    "posts": 1,
+    "likes": 2,
+    "views": 21
+   },
+   {
+    "hour": 22,
+    "posts": 2,
+    "likes": 7,
+    "views": 407
+   },
+   {
+    "hour": 23,
+    "posts": 0,
+    "likes": 0,
+    "views": 0
+   }
+  ],
+  "by_day": [
+   {
+    "date": "2026-12-02",
+    "posts": 52,
+    "likes": 100,
+    "views": 8252
+   },
+   {
+    "date": "2026-12-03",
+    "posts": 32,
+    "likes": 79,
+    "views": 5432
+   },
+   {
+    "date": "2026-12-04",
+    "posts": 39,
+    "likes": 193,
+    "views": 3806
+   }
+  ],
+  "busiest_day": {
+   "date": "2026-12-02",
+   "posts": 52
+  }
+ },
+ "analysis": {
+  "summary": {
+   "en": "In the last 123 posts we read, 98% of your posts were replies, to 75 different people. 75 accounts wrote to you, and your top 5 engagers make up 26% of what comes in. Your circle is warm and loyal, but concentrated.",
+   "fr": "Dans les 123 derniers posts lus, 98 % de tes posts étaient des réponses, à 75 personnes différentes. 75 comptes t'ont écrit, et tes 5 plus fidèles représentent 26 % de ce qui entre. Ton cercle est chaleureux et fidèle, mais concentré."
+  },
+  "what_works": [
+   {
+    "en": "Posts with a photo, video or link average 8.0 likes versus 2.1 for text-only posts (3.8x), over 20 and 103 posts.",
+    "fr": "Les posts avec photo, vidéo ou lien ont en moyenne 8,0 j'aime contre 2,1 pour les posts sans média (3,8 x), sur 20 et 103 posts."
+   },
+   {
+    "en": "Your 3 standalone posts brought in 34% of the likes we counted while being 2% of the posts: about 42 likes each against 2.0 for replies.",
+    "fr": "Tes 3 posts originaux ont rapporté 34 % des j'aime comptés en ne représentant que 2 % des posts : environ 42 j'aime chacun contre 2,0 pour une réponse."
+   },
+   {
+    "en": "You answer back. @Israa_Ali2077 is both your top engager (13 mentions) and your top contact: the loop keeps people coming back.",
+    "fr": "Tu réponds toujours. @Israa_Ali2077 est à la fois ta plus fidèle (13 mentions) et ton contact numéro un : cette boucle fait revenir les gens."
+   }
+  ],
+  "what_to_try": [
+   {
+    "en": "Share more standalone posts. Only 3 of 123 posts we read are standalone, yet they average about 833 views against 125 for replies.",
+    "fr": "Publie plus de posts originaux. Seulement 3 des 123 posts lus le sont, et ils ont en moyenne environ 833 vues contre 125 pour une réponse."
+   },
+   {
+    "en": "Add a photo or a short video to more of your posts. Media is where likes tend to come from.",
+    "fr": "Ajoute une image ou une courte vidéo à plus de tes posts. C'est souvent là que viennent les j'aime."
+   },
+   {
+    "en": "Widen the circle: keep your regulars, and answer one or two new accounts a day.",
+    "fr": "Élargis le cercle : garde tes habitués, et réponds à un ou deux nouveaux comptes par jour."
+   }
+  ],
+  "caveats": [
+   {
+    "en": "Sample window, not the full year: 123 posts over about 2.6 days. Read the trends as hints, not as rules.",
+    "fr": "Fenêtre d'exemple, pas l'année complète : 123 posts sur environ 2,6 jours. Prends ces tendances comme des pistes, pas comme des règles."
+   }
+  ]
+ },
+ "data_notes": [
+  {
+   "en": "Computed from the most recent posts and mentions the public X API returns. Sample window shown on the report.",
+   "fr": "Calculé à partir des posts et mentions récents que l'API publique de X retourne. La fenêtre d'exemple est indiquée sur le rapport."
+  },
+  {
+   "en": "Not available from public data, so left out: profile visits, follower growth over time, impressions on other people's posts, who liked your posts, and private metrics.",
+   "fr": "Non disponible dans les données publiques, donc omis : visites du profil, croissance des abonnés, vues sur les posts des autres, qui a aimé tes posts, et les mesures privées."
+  },
+  {
+   "en": "People and best comments come from replies and @mentions only, not from likes or DMs.",
+   "fr": "Les personnes et meilleurs commentaires viennent uniquement des réponses et des @mentions, pas des j'aime ni des messages privés."
+  }
+ ]
+}

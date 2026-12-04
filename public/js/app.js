@@ -1,0 +1,116 @@
+// Shared: i18n (EN / Québec FR), tiny DOM helper, formatters, binary rain background.
+const UI = {
+  en: {
+    tagline: 'Your 2026 on X, as a story.', title_a: 'Your 2026', title_b: 'on X, wrapped.',
+    lead: 'Type any X handle. We read the public posts and replies of the year and play it back as a story: your numbers, best moment, closest people, your circle, and an honest read of what works. Then grab your card.',
+    placeholder: 'username', go: 'Get the Wrapped', hint: 'Public data only. Nothing is posted for you, ever.',
+    sample: 'See a sample report', invalid: 'Enter a handle: 1 to 15 letters, digits or underscores.',
+    f1t: 'Best posts', f1d: 'Top posts by likes, views and replies.',
+    f2t: 'Closest people', f2d: 'Who you talk to, and who talks to you the most.',
+    f3t: 'Best comments', f3d: 'The replies that got the most love.',
+    f4t: 'Interaction circle', f4d: 'Avatars in rings: your inner circle at the center.',
+    f5t: 'Key stats', f5d: 'Likes, views, engagement and more, from real numbers.',
+    f6t: 'Honest analysis', f6d: 'A short, kind read of what works, and what to try.',
+    how: 'How it works', h1t: 'Enter a handle', h1d: 'Yours or anyone\'s. Public accounts only.', h2t: 'Our bot reads the public data', h2d: 'Posts, replies and mentions through the X API.', h3t: 'Download your card', h3d: 'Watch your year as a story, then get a clean PNG card to share.',
+    inside: 'What is inside',
+    foot: 'Independent project. Not affiliated with X Corp.', made: 'Made with Grok Bot',
+    loading: 'Reading the public data', steps: ['Looking up the profile', 'Reading recent posts', 'Reading mentions and replies', 'Ranking the best posts', 'Drawing your circle', 'Writing the analysis'],
+    back: 'Try another handle', errTitle: 'We could not build this one', trySample: 'See the sample report',
+    window: 'Based on', posts_w: 'posts', mentions_w: 'mentions', from: 'from', to: 'to', utc: 'dates in UTC',
+    yourcard: 'Your card', cardp: 'A clean 1080 x 1350 PNG for sharing. We never post anything for you.', dl: 'Download card as PNG', dling: 'Rendering…', copy: 'Copy link', copied: 'Copied',
+    stats: 'Key stats', statsp: 'Computed from the public numbers the API returns.',
+    circle: 'Interaction circle', circlep: 'Closest in the middle. Based on replies and mentions in both directions.',
+    lg_both: 'Two-way', lg_both_d: 'You and them reach out about equally', lg_out: 'You reach out', lg_out_d: 'You talk to them more than they talk to you', lg_in: 'They reach out', lg_in_d: 'They talk to you more than you talk to them',
+    best: 'Best posts', by_likes: 'By likes', by_views: 'By views', by_replies: 'By replies',
+    contacts: 'Your top contacts', contacts_d: 'Replies and mentions from you', engagers: 'Your top engagers', engagers_d: 'Replies and mentions to you',
+    inter: 'interactions', mentions: 'mentions', comments: 'Best comments', commentsp: 'Replies received, ranked by likes.',
+    activity: 'Rhythm', activityp: 'Posts per hour of the day and per day.', hours: 'By hour (UTC)', days: 'By day',
+    analysis: 'Honest analysis', works: 'What works', try: 'What to try', caveats: 'Good to know', notes: 'About the data',
+    likes: 'likes', views: 'views', replies: 'replies', reposts: 'reposts', link: 'Open', media: 'media / link',
+    k_original: 'original', k_reply: 'reply', k_quote: 'quote', x_in: 'your top engager', x_out: 'your top contact',
+    card_posts: 'Posts', card_likes: 'Likes', card_views: 'Views', card_eng: 'Engagement', card_lab_l: 'Top engager', card_lab_r: 'Top contact', card_circle: 'Interaction circle',
+  },
+  fr: {
+    tagline: 'Ton 2026 sur X, en histoire.', title_a: 'Ton 2026', title_b: 'sur X, en wrapped.',
+    lead: 'Entre n\'importe quel compte X. On lit les posts et réponses publics de l\'année et on te les raconte en histoire : tes chiffres, ton grand moment, tes proches, ton cercle, et un regard honnête sur ce qui marche. Puis prends ta carte.',
+    placeholder: 'identifiant', go: 'Voir mon Wrapped', hint: 'Données publiques seulement. Rien n\'est publié à ta place, jamais.',
+    sample: 'Voir un rapport d\'exemple', invalid: 'Entre un identifiant : 1 à 15 lettres, chiffres ou tirets bas.',
+    f1t: 'Meilleurs posts', f1d: 'Les posts du top par j\'aime, vues et réponses.',
+    f2t: 'Tes proches', f2d: 'À qui tu parles, et qui te parle le plus.',
+    f3t: 'Meilleurs commentaires', f3d: 'Les réponses qui ont reçu le plus d\'amour.',
+    f4t: 'Cercle d\'interactions', f4d: 'Des avatars en anneaux : ton cercle intime au centre.',
+    f5t: 'Stats clés', f5d: 'J\'aime, vues, engagement et plus, avec de vrais chiffres.',
+    f6t: 'Analyse honnête', f6d: 'Un court regard bienveillant sur ce qui marche et quoi essayer.',
+    how: 'Comment ça marche', h1t: 'Entre un identifiant', h1d: 'Le tien ou celui d\'un autre. Comptes publics seulement.', h2t: 'Notre bot lit les données publiques', h2d: 'Posts, réponses et mentions via l\'API de X.', h3t: 'Télécharge ta carte', h3d: 'Regarde ton année en histoire, puis prends une carte PNG à partager.',
+    inside: 'Ce qu\'il y a dedans',
+    foot: 'Projet indépendant. Non affilié à X Corp.', made: 'Fait avec Grok Bot',
+    loading: 'Lecture des données publiques', steps: ['Recherche du profil', 'Lecture des posts récents', 'Lecture des mentions et réponses', 'Classement des meilleurs posts', 'Dessin de ton cercle', 'Rédaction de l\'analyse'],
+    back: 'Essayer un autre compte', errTitle: 'On n\'a pas pu bâtir celui-là', trySample: 'Voir le rapport d\'exemple',
+    window: 'Basé sur', posts_w: 'posts', mentions_w: 'mentions', from: 'du', to: 'au', utc: 'dates en UTC',
+    yourcard: 'Ta carte', cardp: 'Une image PNG 1080 x 1350 à partager. On ne publie jamais rien à ta place.', dl: 'Télécharger la carte en PNG', dling: 'Création…', copy: 'Copier le lien', copied: 'Copié',
+    stats: 'Stats clés', statsp: 'Calculées avec les chiffres publics que l\'API retourne.',
+    circle: 'Cercle d\'interactions', circlep: 'Les plus proches au centre. Basé sur les réponses et mentions dans les deux sens.',
+    lg_both: 'Dans les deux sens', lg_both_d: 'Vous vous écrivez à peu près autant', lg_out: 'Tu vas vers eux', lg_out_d: 'Tu leur parles plus qu\'ils te parlent', lg_in: 'Ils viennent vers toi', lg_in_d: 'Ils te parlent plus que tu leur parles',
+    best: 'Meilleurs posts', by_likes: 'Par j\'aime', by_views: 'Par vues', by_replies: 'Par réponses',
+    contacts: 'Tes contacts principaux', contacts_d: 'Réponses et mentions de ta part', engagers: 'Tes plus fidèles', engagers_d: 'Réponses et mentions envers toi',
+    inter: 'interactions', mentions: 'mentions', comments: 'Meilleurs commentaires', commentsp: 'Réponses reçues, classées par j\'aime.',
+    activity: 'Rythme', activityp: 'Posts par heure du jour et par jour.', hours: 'Par heure (UTC)', days: 'Par jour',
+    analysis: 'Analyse honnête', works: 'Ce qui marche', try: 'À essayer', caveats: 'Bon à savoir', notes: 'À propos des données',
+    likes: 'j\'aime', views: 'vues', replies: 'réponses', reposts: 'reposts', link: 'Ouvrir', media: 'média / lien',
+    k_original: 'original', k_reply: 'réponse', k_quote: 'citation', x_in: 'ta plus fidèle', x_out: 'ton contact n° 1',
+    card_posts: 'Posts', card_likes: 'J\'aime', card_views: 'Vues', card_eng: 'Engagement', card_lab_l: 'Plus fidèle', card_lab_r: 'Contact n° 1', card_circle: 'Cercle d\'interactions',
+  },
+};
+
+Object.assign(UI.en, { cov_year: 'Full year recap', cov_sample: 'Sample window', back_story: 'Replay the story →', monthly: 'Month by month', monthlyp: 'Posts per month (exact counts).',
+  s_intro_k: 'WRAPPED', s_intro_t: (y) => `Your ${y} on X`, s_intro_s: "Let's see what you did.", s_posts_a: 'You posted', s_posts_b: (y, s) => (s ? 'times in this sample window' : `times in ${y}`), s_posts_c: (x) => `That is about ${x} a day. Pure energy.`,
+  s_likes_a: 'Your posts got', s_likes_a2: 'Your top posts got', s_likes_b: 'likes', s_views: (v) => `and ${v} views`, s_likes_c: (x) => `About ${x} likes per post.`,
+  s_best_k: 'Your top moment', s_month_k: 'Your best month', s_day_k: 'Your busiest day', s_month_b: 'posts', s_streak: (d) => `Longest streak: ${d} days in a row`, s_sample_hint: 'Sample window. The live version shows all 12 months.',
+  s_contact_k: 'Your number one person', s_contact_b: (n) => `${n} replies and mentions from you`, s_contact_c: (m) => `and they wrote back ${m} times`,
+  s_fans_k: 'Your biggest fans', s_fans_b: 'mentions', s_comment_k: 'Best comment you got', s_orbit_k: 'Your orbit', s_orbit_b: (n) => `${n} people in your closest circles`,
+  s_vibe_k: 'Your vibe', s_honest_k: 'The honest part', s_try: 'Try this', s_wrap_k: "That's a wrap", s_replay: 'Replay', s_full: 'See the full report', tap: 'Tap to go on', paused: 'Paused' });
+Object.assign(UI.fr, { cov_year: "Bilan de l'année complète", cov_sample: "Fenêtre d'exemple", back_story: "Revoir l'histoire →", monthly: 'Mois par mois', monthlyp: 'Posts par mois (comptes exacts).',
+  s_intro_k: 'WRAPPED', s_intro_t: (y) => `Ton ${y} sur X`, s_intro_s: "Voyons ce que t'as fait.", s_posts_a: 'Tu as publié', s_posts_b: (y, s) => (s ? "fois dans cette fenêtre d'exemple" : `fois en ${y}`), s_posts_c: (x) => `Ça fait environ ${x} par jour. De l'énergie pure.`,
+  s_likes_a: 'Tes posts ont reçu', s_likes_a2: 'Tes meilleurs posts ont reçu', s_likes_b: "j'aime", s_views: (v) => `et ${v} vues`, s_likes_c: (x) => `Environ ${x} j'aime par post.`,
+  s_best_k: 'Ton grand moment', s_month_k: 'Ton meilleur mois', s_day_k: 'Ta journée la plus active', s_month_b: 'posts', s_streak: (d) => `Plus longue série : ${d} jours d'affilée`, s_sample_hint: "Fenêtre d'exemple. La version en ligne montre les 12 mois.",
+  s_contact_k: 'Ta personne numéro un', s_contact_b: (n) => `${n} réponses et mentions de ta part`, s_contact_c: (m) => `et elle t'a écrit ${m} fois`,
+  s_fans_k: 'Tes plus grands fans', s_fans_b: 'mentions', s_comment_k: 'Meilleur commentaire reçu', s_orbit_k: 'Ton orbite', s_orbit_b: (n) => `${n} personnes dans tes cercles les plus proches`,
+  s_vibe_k: 'Ton profil', s_honest_k: 'La partie honnête', s_try: 'À essayer', s_wrap_k: "C'est un wrap", s_replay: 'Rejouer', s_full: 'Voir le rapport complet', tap: 'Touche pour continuer', paused: 'En pause' });
+let LANG = localStorage.getItem('xw_lang') || ((navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+const params = new URLSearchParams(location.search);
+if (params.get('lang') === 'fr' || params.get('lang') === 'en') LANG = params.get('lang');
+const t = (k, ...args) => { const v = UI[LANG][k] ?? UI.en[k] ?? k; return typeof v === 'function' ? v(...args) : v; };
+const loc = (o) => (o && (o[LANG] ?? o.en)) || '';
+const nf = () => new Intl.NumberFormat(LANG === 'fr' ? 'fr-CA' : 'en-US');
+const fmtNum = (n) => nf().format(n);
+const fmtStat = (s) => s.format === 'percent' ? new Intl.NumberFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { maximumFractionDigits: 2 }).format(s.value) + (LANG === 'fr' ? ' %' : '%')
+  : s.format === 'decimal' ? new Intl.NumberFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { maximumFractionDigits: 2 }).format(s.value) : fmtNum(s.value);
+const fmtDate = (iso) => new Intl.DateTimeFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+const avatarSrc = (u) => '/api/avatar?url=' + encodeURIComponent(u || '');
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v; else if (k === 'style') el.setAttribute('style', v);
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(c));
+  return el;
+}
+function langSwitch(onChange) {
+  const w = h('div', { class: 'lang' });
+  for (const l of ['en', 'fr']) w.append(h('button', { class: LANG === l ? 'on' : '', onclick: () => { LANG = l; localStorage.setItem('xw_lang', l); document.documentElement.lang = l === 'fr' ? 'fr-CA' : 'en'; onChange(); } }, l.toUpperCase()));
+  return w;
+}
+function rain() {
+  const c = document.getElementById('rain'); if (!c) return; const g = c.getContext('2d');
+  let w, hgt, cols, drops; const fs = 16;
+  const size = () => { w = c.width = innerWidth; hgt = c.height = innerHeight; cols = Math.ceil(w / fs); drops = Array.from({ length: cols }, () => Math.random() * -50); };
+  size(); addEventListener('resize', size);
+  const draw = () => { g.fillStyle = 'rgba(4,5,12,.12)'; g.fillRect(0, 0, w, hgt); g.font = '600 14px JetBrains Mono, monospace';
+    for (let i = 0; i < cols; i++) { g.fillStyle = Math.random() > .97 ? '#9fe9ff' : '#2f6bff'; g.fillText(Math.random() > .5 ? '1' : '0', i * fs, drops[i] * fs); if (drops[i] * fs > hgt && Math.random() > .975) drops[i] = 0; drops[i] += .5; } };
+  g.fillStyle = '#04050c'; g.fillRect(0, 0, w, hgt);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(draw, 60); else for (let i = 0; i < 40; i++) draw();
+}
+document.documentElement.lang = LANG === 'fr' ? 'fr-CA' : 'en';
+addEventListener('DOMContentLoaded', rain);
