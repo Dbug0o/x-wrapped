@@ -10,11 +10,11 @@ const GRAD = {
   orbit: ['#050a2a', '#0f2a9a', '#06103a'], vibe: ['#a02bff', '#4a00e0', '#0a1fd0'], honest: ['#0fb49a', '#1479c8', '#2a2bc8'], final: ['#02040f', '#0b1a66', '#1a0a4a'],
 };
 const DARK = new Set(['posts', 'best', 'contact', 'comment']); // slides with dark text on bright backgrounds
-// Per-slide timing: dur = max(old pace x 1.45, entry animation length + 2.5 s hold). `entry` = ms until the last element has appeared.
-const HOLD = 2500;
-const ORBIT_STEP = 130; // ms between avatars popping in
+// Per-slide timing: dur = max(old pace * 1.2, entry animation length + 1.6 s hold). `entry` = ms until the last element has appeared.
+const HOLD = 1600;
+const ORBIT_STEP = 110; // ms between avatars popping in
 const ORBIT_ENTRY = (n) => 900 + Math.max(0, n - 1) * ORBIT_STEP + 600; // last avatar + its pop transition
-const T = (old, entry) => Math.max(Math.round(old * 1.45), entry + HOLD);
+const T = (old, entry) => Math.max(Math.round(old * 1.2), entry + HOLD);
 const yearMode = () => R.coverage && R.coverage.mode === 'year';
 const monthName = (m, style = 'long') => new Intl.DateTimeFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { month: style, timeZone: 'UTC' }).format(new Date(Date.UTC(R.year || 2026, m - 1, 1)));
 const dayName = (iso) => new Intl.DateTimeFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
@@ -108,7 +108,7 @@ function buildSlides() {
     h('div', { class: 'byline a', style: d(5) }, h('img', { src: avatarSrc(bc.author.avatar_url), alt: '' }), h('div', null, h('b', null, nm(bc.author.name)), h('span', null, '@' + bc.author.username + ' · ' + fmtNum(bc.metrics.likes) + ' ' + t('likes'))))]); } });
   // 9 orbit
   const members = R.interaction_circle.rings.reduce((a, r) => a + r.members.length, 0);
-  S.push({ id: 'orbit', dur: ORBIT_ENTRY(members) + 3500, build: () => { const el = circleEl(R.interaction_circle.rings, p.avatar_url); return slide('orbit', 9, [
+  S.push({ id: 'orbit', dur: ORBIT_ENTRY(members) + 2500, build: () => { const el = circleEl(R.interaction_circle.rings, p.avatar_url); return slide('orbit', 9, [
     h('div', { class: 'k a' }, t('s_orbit_k')), h('div', { class: 'huge a', style: d(1) }, h('span', { class: 'glitch', 'data-text': t('s_orbit_k') }, t('s_orbit_k'))),
     h('div', { class: 'orbit', 'data-orbit': 1 }, el), h('div', { class: 'sub a', style: d(9) + ';text-align:center;align-self:center' }, t('s_orbit_b', members))]); } });
   // 10 vibe
@@ -117,7 +117,7 @@ function buildSlides() {
     h('div', { class: 'mid a', style: d(4) + ';font-weight:500;font-size:calc(var(--u)*27px)' }, loc(R.persona.tagline))]) });
   // 11 honest
   const A = R.analysis;
-  S.push({ id: 'honest', dur: T(8600, 1800), build: () => slide('honest', 11, [
+  S.push({ id: 'honest', dur: Math.min(9500, T(8600, 1800)), build: () => slide('honest', 11, [
     h('div', { class: 'k a' }, t('s_honest_k')),
     ...A.what_works.slice(0, 2).map((x, i) => h('div', { class: 'pt a', style: d(2 + i * 2) }, h('small', null, t('works')), loc(x))),
     A.what_to_try[0] ? h('div', { class: 'pt try a', style: d(6) }, h('small', null, t('s_try')), loc(A.what_to_try[0])) : null]) });
