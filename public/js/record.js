@@ -19,9 +19,13 @@ function xwDownloadBlob(blob, name) {
 }
 function xwSetLabel(btn, text, busy) {
   if (!btn) return;
-  const lbl = btn.querySelector('.lbl') || btn;
   if (busy != null) btn.disabled = !!busy;
-  if (text != null) lbl.textContent = text;
+  if (text == null) return;
+  const lbl = btn.querySelector('.lbl');
+  const sm = btn.querySelector('.lbl-sm');
+  if (lbl) lbl.textContent = text;
+  if (sm) sm.textContent = busy ? text : (sm.dataset.short || sm.textContent);
+  if (!lbl && !sm) btn.childNodes.forEach((n) => { if (n.nodeType === 3) n.textContent = text; });
 }
 
 function xwIdb() {

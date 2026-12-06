@@ -92,6 +92,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 .sharecol .sharecap h2{margin:0;font-size:22px;letter-spacing:-.02em}
 .sharecol .actions{justify-content:center;margin-top:2px}
 .sharecol .btn{font-size:15px;padding:11px 16px}
+.lbl-sm{display:none}
 .storyframe{width:304px;height:540px;border-radius:22px;overflow:hidden;background:#05060f;border:1px solid var(--line);box-shadow:var(--glow);flex:none}
 .storyframe .storyplayer,.storyframe [data-xw-player]{width:100%;height:100%;display:block}
 .storyframe .storyplay,.storyframe video{width:100%;height:100%;object-fit:cover;background:#05060f;display:block}
@@ -193,11 +194,18 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 .card .foot2{position:absolute;left:30px;right:30px;bottom:20px;display:flex;justify-content:space-between;font:500 11px var(--mono);color:#7f90c8;letter-spacing:.1em}
 @media (prefers-reduced-motion:reduce){.glitch::before,.glitch::after,.sk,.loader .bar i{animation:none}}
 @media(max-width:900px){.hero,.circlezone,.cols,.analysis{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.grid3,.steps,.grid2{grid-template-columns:1fr}.mock{transform:none}
-.sharezone{flex-direction:column;align-items:center;gap:48px;margin:28px auto 40px}
-.sharecol{width:100%;max-width:432px}
-.storyframe{width:min(304px,100%);height:auto;aspect-ratio:9/16}
-.cardscale{width:100%;max-width:432px;height:auto}
+.sharezone{flex-direction:column;align-items:center;gap:28px;margin:22px auto 28px}
+.sharecol{width:100%;max-width:100%;gap:10px}
+.sharecol .sharecap{min-height:0;gap:2px}
+.sharecol .sharecap h2{font-size:18px}
+.storyframe{width:100%;height:auto;aspect-ratio:9/16;border-radius:20px}
+.cardscale{width:100%;max-width:none;height:auto}
+.sharecol .actions{flex-wrap:nowrap;gap:6px;width:100%}
+.sharecol .btn{font-size:13px;padding:9px 10px;flex:1;justify-content:center;border-radius:999px;white-space:nowrap}
+.sharecol .btn:has(.lbl-sm) .lbl{display:none}
+.sharecol .btn .lbl-sm{display:inline}
 }
+
 
 .covr{margin:8px 0 0;padding:10px 14px;border-radius:12px;font:500 13px var(--mono);border:1px solid var(--line);background:rgba(59,130,255,.1);color:#b8c4ee}
 .covr.sample{border-color:rgba(255,196,0,.5);background:rgba(255,196,0,.08);color:#ffe28a}.covr.year b{color:#7dffb5}.covr.sample b{color:#ffd400}

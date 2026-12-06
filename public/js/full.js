@@ -46,8 +46,8 @@ function render() {
   drawPosts();
   const dlBtn = h('button', { class: 'btn', onclick: () => downloadCard(dlBtn, p.username) }, h('span', null, '⬇ '), h('span', { class: 'lbl' }, t('dl')));
   const copy = h('button', { class: 'btn ghost', onclick: () => { navigator.clipboard?.writeText(location.href); copy.textContent = t('copied'); setTimeout(() => (copy.textContent = t('copy')), 1400); } }, t('copy'));
-  const dlVid = h('button', { class: 'btn', 'data-xw-dlvideo': '1', onclick: () => downloadStoryVideo(dlVid) }, h('span', null, '⬇ '), h('span', { class: 'lbl' }, t('dl_video')));
-  const postX = h('button', { class: 'btn ghost', 'data-xw-postx': '1', onclick: () => postStoryToX(postX) }, h('span', { class: 'lbl' }, t('share_x')));
+  const dlVid = h('button', { class: 'btn', 'data-xw-dlvideo': '1', onclick: () => downloadStoryVideo(dlVid) }, h('span', null, '⬇ '), h('span', { class: 'lbl' }, t('dl_video')), h('span', { class: 'lbl-sm', 'data-short': t('dl_video_short') }, t('dl_video_short')));
+  const postX = h('button', { class: 'btn ghost', 'data-xw-postx': '1', onclick: () => postStoryToX(postX) }, h('span', { class: 'lbl' }, t('share_x')), h('span', { class: 'lbl-sm', 'data-short': t('share_x_short') }, t('share_x_short')));
   const player = h('div', { class: 'storyplayer', 'data-xw-player': '1', 'data-handle': p.username });
   const w = r.window;
   const circleLegend = ['both', 'out', 'in'].map((d) => h('div', { class: 'it', style: `--c:${DIR[d]}` }, h('span', { class: 'dot' }), h('div', null, h('b', null, t('lg_' + d)), h('span', null, t('lg_' + d + '_d')))));
@@ -64,7 +64,7 @@ function render() {
       h('div', { class: 'sharecol' },
         h('div', { class: 'sharecap' }, h('div', { class: 'eyebrow' }, '// story'), h('h2', null, t('story_player'))),
         h('div', { class: 'storyframe' }, player),
-        h('div', { class: 'actions' }, dlVid, postX, h('a', { class: 'btn ghost', href: 'report.html?handle=' + p.username + '&lang=' + LANG }, '↻ ' + t('s_watch_again')))),
+        h('div', { class: 'actions' }, dlVid, postX, h('a', { class: 'btn ghost', href: 'report.html?handle=' + p.username + '&lang=' + LANG }, h('span', null, '↻ '), h('span', { class: 'lbl' }, t('s_watch_again')), h('span', { class: 'lbl-sm', 'data-short': t('s_replay') }, t('s_replay'))))),
       h('div', { class: 'sharecol' },
         h('div', { class: 'sharecap' }, h('div', { class: 'eyebrow' }, '// share'), h('h2', null, t('yourcard'))),
         h('div', { class: 'cardscale' }, cardEl(r)),
