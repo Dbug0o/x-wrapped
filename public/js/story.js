@@ -148,12 +148,12 @@ function runReveals(root) {
   }
 }
 function chrome() {
-  stage.querySelectorAll('.bars,.topbar,.pausedtag,.taphint').forEach((e) => e.remove());
+  stage.querySelectorAll('.bars,.topbar,.pausedtag,.taphint,.credit').forEach((e) => e.remove());
   const p = R.profile;
   stage.append(
     h('div', { class: 'bars' }, slides.map(() => h('i', null, h('b')))),
     h('div', { class: 'topbar' }, h('div', { class: 'who' }, h('img', { src: avatarSrc(p.avatar_url), alt: '' }), '@' + p.username), langSwitch(() => { slides = buildSlides(); chrome(); enter(idx, true); })),
-    h('div', { class: 'pausedtag' }, t('paused')));
+    h('div', { class: 'pausedtag' }, t('paused')), creditEl(false));
 }
 function bars() { const b = stage.querySelectorAll('.bars i b'); b.forEach((el, i) => { const dur = slides[i].dur; el.style.width = i < idx ? '100%' : i === idx ? (isFinite(dur) ? Math.min(100, (elapsed / dur) * 100) : 100) + '%' : '0%'; }); }
 function enter(i, keepTime) {

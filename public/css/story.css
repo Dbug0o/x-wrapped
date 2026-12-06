@@ -113,3 +113,5 @@ body::before{display:none}
 .errbox{color:#fff}
 
 body.shot .pausedtag,body.shot .taphint{display:none}
+
+.stage>.credit{position:absolute;z-index:6;right:calc(var(--u)*14px);bottom:calc(var(--u)*9px);font-size:calc(var(--u)*10px);color:rgba(225,232,250,.5);text-shadow:0 1px 4px rgba(0,0,0,.35)}

@@ -77,7 +77,7 @@ function render() {
       h('div', { class: 'panel' }, h('h3', null, t('try')), list(a.what_to_try, '#9b6bff')),
       h('div', { class: 'panel', style: 'grid-column:1/-1' }, h('h3', null, t('caveats')), list(a.caveats, '#8d9bc9'))),
     h('div', { class: 'notes' }, h('div', { class: 'eyebrow', style: 'margin-bottom:6px' }, t('notes')), r.data_notes.map((n) => h('div', null, loc(n)))),
-    h('footer', { class: 'foot' }, h('span', null, t('foot')), h('span', { class: 'mono' }, t('made'))));
+    h('footer', { class: 'foot' }, h('span', null, t('foot')), h('span', { class: 'mono' }, creditEl(true))));
 }
 function loading(app) {
   const bin = h('div', { class: 'bin' }); const steps = t('steps'); let i = 0;

@@ -37,7 +37,7 @@ function cardEl(r) {
       eng ? h('div', { class: 'lab l' }, t('card_lab_l'), h('b', null, '@' + eng.username)) : null,
       con ? h('div', { class: 'lab r' }, t('card_lab_r'), h('b', null, '@' + con.username)) : null,
       circleEl(mini, p.avatar_url, { diam: [44, 82], size: [17, 12.5], lines: false })),
-    h('div', { class: 'foot2' }, h('span', null, t('card_circle').toUpperCase()), h('span', null, 'x-wrapped · ' + t('made').toLowerCase())));
+    h('div', { class: 'foot2' }, h('span', null, t('card_circle').toUpperCase()), h('span', null, 'made by @DBug0o')));
 }
 
 function cleanText(s) { const had = /https:\/\/t\.co\/\S+/.test(s); return { text: s.replace(/\s*https:\/\/t\.co\/\S+/g, '').trim(), had }; }

@@ -1,5 +1,9 @@
 # X Wrapped (prototype v1)
 
+## Credit
+
+Created by **Dominique Boucher ([@DBug0o](https://x.com/DBug0o))**. The code is MIT-licensed **with an attribution requirement** (see `LICENSE`): if you use, host or modify it, you must keep the visible credit "Created by Dominique Boucher (@DBug0o)" linked to https://x.com/DBug0o in the page footer, and the short "Made by @DBug0o" on every story screen and on every shared card/image. The credit can be discreet, but it must stay.
+
 Enter any X handle, get "Your 2026 on X": a full-screen story (Spotify-Wrapped style, auto-advance, tap/click/arrows) ending in a shareable PNG card, plus a detailed full report. Dark cosmic look, electric blue, binary and glitch touches. EN / Québec FR.
 
 - `bot_prompt.md`: full system prompt for the specialized Grok Bot (tools, ranking, honest analysis, JSON-only output).

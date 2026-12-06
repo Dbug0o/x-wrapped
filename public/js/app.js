@@ -86,6 +86,7 @@ const fmtNum = (n) => nf().format(n);
 const fmtStat = (s) => s.format === 'percent' ? new Intl.NumberFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { maximumFractionDigits: 2 }).format(s.value) + (LANG === 'fr' ? ' %' : '%')
   : s.format === 'decimal' ? new Intl.NumberFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { maximumFractionDigits: 2 }).format(s.value) : fmtNum(s.value);
 const fmtDate = (iso) => new Intl.DateTimeFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+const creditEl = (full) => h('a', { class: 'credit', href: 'https://x.com/DBug0o', target: '_blank', rel: 'noopener' }, full ? 'Created by Dominique Boucher (@DBug0o)' : 'Made by @DBug0o');
 const avatarSrc = (u) => '/api/avatar?url=' + encodeURIComponent(u || '');
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);

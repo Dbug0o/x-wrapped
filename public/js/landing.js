@@ -36,7 +36,7 @@ function render() {
       h('div', { class: 'grid3' }, feats.map(([k, n]) => h('div', { class: 'feat' }, h('div', { class: 'ic' }, n), h('h3', null, t(k + 't')), h('p', null, t(k + 'd')))))),
     h('section', { class: 'sec' }, h('div', { class: 'eyebrow' }, '// ' + t('how')), h('h2', null, t('how')),
       h('div', { class: 'steps' }, [1, 2, 3].map((n) => h('div', { class: 'step' }, h('h3', null, t('h' + n + 't')), h('p', null, t('h' + n + 'd')))))),
-    h('footer', { class: 'foot' }, h('span', null, t('foot')), h('span', { class: 'mono' }, t('made'))));
+    h('footer', { class: 'foot' }, h('span', null, t('foot')), h('span', { class: 'mono' }, creditEl(true))));
   input.focus({ preventScroll: true });
 }
 render();
