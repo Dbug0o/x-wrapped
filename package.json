@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "pages": "node scripts/build-pages.js"
   },
   "keywords": [],
   "author": "Dominique Boucher (@DBug0o) https://x.com/DBug0o",

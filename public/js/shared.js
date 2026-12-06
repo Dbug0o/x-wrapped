@@ -43,7 +43,19 @@ function cardEl(r) {
 
 function cleanText(s) { const had = /https:\/\/t\.co\/\S+/.test(s); return { text: s.replace(/\s*https:\/\/t\.co\/\S+/g, '').trim(), had }; }
 async function loadReport(handle) {
-  if (!/^[A-Za-z0-9_]{1,15}$/.test(handle)) return { error: { message: { en: 'That does not look like an X handle.', fr: 'Ça ne ressemble pas à un compte X.' } } };
+  if (!/^[A-Za-z0-9_]{1,15}$/.test(handle)) return { error: { code: 'invalid_handle', message: { en: 'That does not look like an X handle.', fr: 'Ça ne ressemble pas à un compte X.' } } };
+  if (xwStatic()) {
+    if (xwIsDemoHandle(handle)) {
+      try {
+        const res = await fetch(xwUrl((window.XW && window.XW.demoData) || 'data/dbug0o.json'));
+        if (!res.ok) throw new Error('bad');
+        return { report: await res.json() };
+      } catch (e) {
+        return { error: { code: 'load_failed', message: { en: 'Could not load the sample report.', fr: "Impossible de charger le rapport d'exemple." } } };
+      }
+    }
+    return { error: { code: 'demo_only', message: { en: t('demo_lead', handle), fr: t('demo_lead', handle) } } };
+  }
   try { const res = await fetch('/api/report?handle=' + encodeURIComponent(handle)); const j = await res.json(); return j.error ? j : { report: j }; }
   catch (e) { return { error: { message: { en: 'Could not reach the server.', fr: 'Impossible de joindre le serveur.' } } }; }
 }

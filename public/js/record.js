@@ -5,7 +5,7 @@ const XW_DB = 'xw-videos', XW_STORE = 'videos';
 
 function xwSiteLink() {
   const o = location.origin || '';
-  if (/^https?:/.test(o) && !/localhost|127\.0\.0\.1/.test(o)) return o.replace(/\/$/, '') + '/';
+  if (/^https?:/.test(o) && !/localhost|127\.0\.0\.1/.test(o)) return new URL('.', document.baseURI).href;
   return 'https://github.com/Dbug0o/x-wrapped';
 }
 function xwShareText(year) {
@@ -162,7 +162,7 @@ function xwWaitForFinal(hold) {
 }
 
 async function xwEncodeWebCodecs(canvas, cfg, t0, hold) {
-  const { Muxer, ArrayBufferTarget } = await import('/vendor/mp4-muxer.mjs');
+  const { Muxer, ArrayBufferTarget } = await import(xwUrl('vendor/mp4-muxer.mjs'));
   const target = new ArrayBufferTarget();
   const muxer = new Muxer({ target, video: { codec: 'avc', width: canvas.width, height: canvas.height }, fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
   let encErr = null;

@@ -2,3 +2,6 @@ node_modules/
 cache/
 .env
 *.log
+
+# Generated GitHub Pages demo (node scripts/build-pages.js)
+site/

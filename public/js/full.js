@@ -1,6 +1,6 @@
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const handle = (params.get('handle') || '').replace(/^@/, '');
-let REPORT = null, STATE = 'loading', ERR = null;
+let REPORT = null, STATE = 'loading', ERR = null, ERR_CODE = null;
 
 function secHead(title, sub, eyebrow) {
   return h('div', { class: 'sechead' }, h('div', null, h('div', { class: 'eyebrow' }, '// ' + (eyebrow || title)), h('h2', null, title)), sub ? h('p', null, sub) : null);
@@ -38,7 +38,10 @@ function render() {
   const app = document.getElementById('app'); app.replaceChildren();
   const nav = h('div', { class: 'nav' }, h('a', { class: 'logo', href: './' }, h('i', null, '✦'), h('span', null, 'X ', h('b', null, 'Wrapped'))), langSwitch(render));
   if (STATE === 'loading') { app.append(nav); return loading(app); }
-  if (STATE === 'error') { app.append(nav); return errorView(app); }
+  if (STATE === 'error') {
+    if (ERR_CODE === 'demo_only') return paintDemoOnlyPage(app, handle);
+    app.append(nav); return errorView(app);
+  }
   const r = REPORT, p = r.profile; document.title = `@${p.username} · X Wrapped`;
   const tabs = { by_likes: t('by_likes'), by_views: t('by_views'), by_replies: t('by_replies') };
   const postsBox = h('div'); let tab = 'by_likes';
@@ -140,7 +143,7 @@ function errorView(app) {
 async function load() {
   render();
   const res = await loadReport(handle); clearInterval(window.__tick);
-  if (res.error) { STATE = 'error'; ERR = res.error.message; } else { REPORT = res.report; STATE = 'ready'; }
+  if (res.error) { STATE = 'error'; ERR = res.error.message; ERR_CODE = res.error.code || null; } else { REPORT = res.report; STATE = 'ready'; }
   render();
   if (STATE === 'ready') {
     scaleShareCards();

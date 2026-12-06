@@ -198,6 +198,11 @@ function errorView(msg) { stage.replaceChildren(h('div', { class: 'slide', style
 async function start() {
   setU(); bind(); loadingView();
   const res = await loadReport(handle);
+  if (res.error && res.error.code === 'demo_only') {
+    const app = h('div', { class: 'wrap', id: 'app' });
+    document.getElementById('stage').replaceWith(app);
+    return paintDemoOnlyPage(app, handle);
+  }
   if (res.error) return errorView(res.error.message);
   R = res.report; document.title = `@${R.profile.username} · ${R.year} · X Wrapped`;
   slides = buildSlides(); stage.replaceChildren(); chrome();

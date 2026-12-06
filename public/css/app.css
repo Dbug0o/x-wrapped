@@ -276,3 +276,8 @@ html{scroll-snap-type:y proximity}
 .credit{font:500 11px var(--mono);letter-spacing:.06em;color:rgba(180,192,222,.5);text-decoration:none}
 .credit:hover{color:rgba(215,225,250,.85);text-decoration:underline}
 .foot .credit{font-size:12px}
+
+.hero h1.demo-title{font-size:clamp(32px,4.8vw,58px);line-height:1.05;margin:12px 0 18px}
+.demo-need{color:var(--muted);font-size:16px;line-height:1.55;max-width:520px;margin:0 0 24px}
+.demo-hint{margin-top:8px}
+@media(max-width:900px){body.demo-only .mock{display:none}}

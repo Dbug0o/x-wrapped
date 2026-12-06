@@ -16,6 +16,11 @@ const UI = {
     foot: 'Independent project. Not affiliated with X Corp.', made: 'Made with Grok Bot',
     loading: 'Reading the public data', steps: ['Looking up the profile', 'Reading recent posts', 'Reading mentions and replies', 'Ranking the best posts', 'Drawing your circle', 'Writing the analysis'],
     back: 'Try another handle', errTitle: 'We could not build this one', trySample: 'See the sample report',
+    demo_hint: 'This public demo plays the sample report for @DBug0o. Other handles will see how to get the full version.',
+    demo_title: 'This is a public demo',
+    demo_lead: (who) => (who ? '@' + who + " isn't in this demo. " : '') + 'You can try the sample Wrapped for @DBug0o — a 3-day window of public posts, with the story, the card and the stats.',
+    demo_need: 'The full version, for any handle, needs hosting with an X API key and a Grok API key.',
+    demo_repo: 'See the code on GitHub',
     window: 'Based on', posts_w: 'posts', mentions_w: 'mentions', from: 'from', to: 'to', utc: 'dates in UTC',
     yourcard: 'Your card', cardp: 'A clean 1080 x 1350 PNG for sharing. We never post anything for you.', dl: 'Download card as PNG', dling: 'Rendering…',
     dl_video: 'Download video', dl_video_short: 'Video', dl_recording: 'Recording…',
@@ -55,6 +60,11 @@ const UI = {
     foot: 'Projet indépendant. Non affilié à X Corp.', made: 'Fait avec Grok Bot',
     loading: 'Lecture des données publiques', steps: ['Recherche du profil', 'Lecture des posts récents', 'Lecture des mentions et réponses', 'Classement des meilleurs posts', 'Dessin de ton cercle', 'Rédaction de l\'analyse'],
     back: 'Essayer un autre compte', errTitle: 'On n\'a pas pu bâtir celui-là', trySample: 'Voir le rapport d\'exemple',
+    demo_hint: 'Cette démo publique joue le rapport d\'exemple de @DBug0o. Pour les autres comptes, tu verras comment obtenir la version complète.',
+    demo_title: 'C\'est une démo publique',
+    demo_lead: (who) => (who ? '@' + who + " n\'est pas dans cette démo. " : '') + 'Tu peux essayer le Wrapped d\'exemple de @DBug0o — une fenêtre de 3 jours de posts publics, avec l\'histoire, la carte et les statistiques.',
+    demo_need: 'La version complète, pour n\'importe quel handle, doit être hébergée avec une clé API X et une clé API Grok.',
+    demo_repo: 'Voir le code sur GitHub',
     window: 'Basé sur', posts_w: 'posts', mentions_w: 'mentions', from: 'du', to: 'au', utc: 'dates en UTC',
     yourcard: 'Ta carte', cardp: 'Une image PNG 1080 x 1350 à partager. On ne publie jamais rien à ta place.', dl: 'Télécharger la carte en PNG', dling: 'Création…',
     dl_video: 'Télécharger la vidéo', dl_video_short: 'Vidéo', dl_recording: 'Création…',
@@ -105,7 +115,20 @@ const fmtStat = (s) => s.format === 'percent' ? new Intl.NumberFormat(LANG === '
   : s.format === 'decimal' ? new Intl.NumberFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { maximumFractionDigits: 2 }).format(s.value) : fmtNum(s.value);
 const fmtDate = (iso) => new Intl.DateTimeFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 const creditEl = (full) => h('a', { class: 'credit', href: 'https://x.com/DBug0o', target: '_blank', rel: 'noopener' }, full ? 'Created by Dominique Boucher (@DBug0o)' : 'Made by @DBug0o');
-const avatarSrc = (u) => '/api/avatar?url=' + encodeURIComponent(u || '');
+function xwUrl(rel) {
+  if (!rel) return '';
+  if (/^(https?:|data:|blob:)/i.test(rel)) return rel;
+  return new URL(rel, document.baseURI).href;
+}
+function xwStatic() { return !!(window.XW && window.XW.static); }
+function xwDemoHandle() { return (window.XW && window.XW.demoHandle) || 'DBug0o'; }
+function xwIsDemoHandle(h) { return (h || '').replace(/^@/, '').toLowerCase() === xwDemoHandle().toLowerCase(); }
+function xwRepo() { return (window.XW && window.XW.repo) || 'https://github.com/Dbug0o/x-wrapped'; }
+const avatarSrc = (u) => {
+  if (!u) return '';
+  if (xwStatic() || !/^https?:/i.test(u)) return xwUrl(u);
+  return '/api/avatar?url=' + encodeURIComponent(u);
+};
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -120,6 +143,37 @@ function langSwitch(onChange) {
   const w = h('div', { class: 'lang' });
   for (const l of ['en', 'fr']) w.append(h('button', { class: LANG === l ? 'on' : '', onclick: () => { LANG = l; localStorage.setItem('xw_lang', l); document.documentElement.lang = l === 'fr' ? 'fr-CA' : 'en'; onChange(); } }, l.toUpperCase()));
   return w;
+}
+function mock() {
+  const orb = h('div', { class: 'orb' });
+  [[150, 60], [96, 70], [48, 80]].forEach(([s]) => orb.append(h('i', { style: `width:${s * 1.5}px;height:${s * 1.5}px` })));
+  [[30, 18], [72, 30], [140, 70], [210, 52], [300, 58], [250, 20], [100, 22], [335, 36]].forEach(([deg]) => {
+    const a = deg * Math.PI / 180, R = [34, 52, 70][deg % 3];
+    orb.append(h('u', { style: `left:calc(50% + ${Math.cos(a) * R * 1.45}px - 13px);top:calc(50% + ${Math.sin(a) * R * 1.0}px - 13px)` }));
+  });
+  orb.append(h('div', { class: 'ph' }));
+  return h('div', { class: 'mock', 'aria-hidden': 'true' },
+    h('div', { class: 'row' }, h('div', { class: 'av sk' }), h('div', { style: 'flex:1;display:grid;gap:8px' }, h('div', { class: 'ln sk', style: 'width:70%' }), h('div', { class: 'ln sk', style: 'width:40%' }))),
+    h('div', { class: 'tiles' }, ...['POSTS', 'LIKES', 'VIEWS', 'ENGAGEMENT'].map((l) => h('div', { class: 'tile' }, l, h('b', null, '— — —')))),
+    orb);
+}
+function paintDemoOnlyPage(mount, typed, opts) {
+  document.body.classList.add('demo-only');
+  const who = (typed || '').replace(/^@/, '');
+  const redraw = () => paintDemoOnlyPage(mount, typed, opts);
+  const nav = h('div', { class: 'nav' }, h('a', { class: 'logo', href: './' }, h('i', null, '✦'), h('span', null, 'X ', h('b', null, 'Wrapped'))), langSwitch(redraw));
+  const sampleHref = 'report.html?handle=' + encodeURIComponent(xwDemoHandle()) + '&lang=' + LANG;
+  const copy = h('div', null,
+    h('div', { class: 'eyebrow' }, '> X WRAPPED'),
+    h('h1', { class: 'demo-title' }, t('demo_title')),
+    h('p', { class: 'lead' }, t('demo_lead', who)),
+    h('p', { class: 'demo-need' }, t('demo_need')),
+    h('div', { class: 'actions' },
+      h('a', { class: 'btn', href: sampleHref }, t('trySample') + ' →'),
+      h('a', { class: 'btn ghost', href: xwRepo(), target: '_blank', rel: 'noopener' }, t('demo_repo'))),
+    h('div', { class: 'hint' }, h('a', { href: './', onclick: opts && opts.onBack }, '← ' + t('back'))));
+  const foot = h('footer', { class: 'foot' }, h('span', null, t('foot')), h('span', { class: 'mono' }, creditEl(true)));
+  mount.replaceChildren(nav, h('section', { class: 'hero' }, copy, mock()), foot);
 }
 function rain() {
   const c = document.getElementById('rain'); if (!c) return; const g = c.getContext('2d');

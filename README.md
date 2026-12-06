@@ -16,3 +16,12 @@ Enter any X handle, get "Your 2026 on X": a full-screen story (Spotify-Wrapped s
 - `GO_LIVE.md`: costs, hosting, go-live checklist.
 
 Run: `npm install && node server.js` then open http://localhost:5173 . Sample story: `/report.html?handle=DBug0o` (add `&dur=3500` to play faster, `&slide=N&pause=1` to jump to a slide). Full report: `/full.html?handle=DBug0o`. Add `&lang=fr` for French.
+
+## Public demo (GitHub Pages)
+
+A static demo can be published at **https://dbug0o.github.io/x-wrapped/**. It uses only the public sample fixture (`demo/dbug0o.json`, a 3-day window). Type `@DBug0o` or open the sample report to play the full story, card and stats. Any other handle sees a short message: the full version, for any account, needs hosting with an X API key and a Grok API key.
+
+Build locally with `npm run pages` (output in `site/`, not committed). To go live, after this is on `main`:
+
+1. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. The workflow `.github/workflows/pages.yml` builds `site/` and deploys it. It also runs on each later push to `main`.
