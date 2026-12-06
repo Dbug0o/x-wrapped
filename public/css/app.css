@@ -158,7 +158,7 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 .errbox h2{margin:0 0 8px}.errbox p{color:#c3cffa;margin:0 0 18px}
 /* THE SHAREABLE CARD (fixed 540x675, exported at 2x = 1080x1350) */
 .card{width:540px;height:675px;position:relative;overflow:hidden;border-radius:34px;padding:30px 30px 24px;color:#eaf0ff;font-family:var(--sans);
- background:radial-gradient(420px 320px at 100% 0,rgba(59,130,255,.5),transparent 70%),radial-gradient(380px 300px at 0 100%,rgba(155,107,255,.35),transparent 70%),linear-gradient(170deg,#0a1130,#050816 60%);
+ background:linear-gradient(170deg,#0a1130,#050816 60%);
  border:1px solid rgba(94,160,255,.4);box-shadow:0 0 60px rgba(59,130,255,.35)}
 .card .bin{position:absolute;left:-10px;right:-10px;top:96px;font:600 10px var(--mono);letter-spacing:.2em;color:rgba(94,224,255,.12);white-space:nowrap;overflow:hidden;line-height:1.7}
 .card .top{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);position:relative}
