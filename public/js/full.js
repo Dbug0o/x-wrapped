@@ -25,6 +25,13 @@ function barChart(items, keyFn, labels, cls) {
   return h('div', null, h('div', { class: 'bars ' + (cls || '') }, items.map((i) => h('i', { style: `height:${Math.max(2, (i.posts / max) * 100)}%`, title: `${keyFn(i)}: ${i.posts} ${t('posts_w')} · ${fmtNum(i.likes)} ${t('likes')}` }))), h('div', { class: 'axis' }, labels.map((l) => h('span', null, l))));
 }
 
+function scaleShareCards() {
+  document.querySelectorAll('.cardscale').forEach((el) => {
+    const s = el.getBoundingClientRect().width / 540;
+    el.style.setProperty('--s', String(s));
+    el.style.height = (675 * s) + 'px';
+  });
+}
 // ---------- page ----------
 function render() {
   const app = document.getElementById('app'); app.replaceChildren();
@@ -53,13 +60,15 @@ function render() {
       h('a', { class: 'btn ghost', href: './' }, t('back'))),
     r.coverage ? h('div', { class: 'covr ' + r.coverage.mode }, h('b', null, r.coverage.mode === 'year' ? '● ' + t('cov_year') : '◌ ' + t('cov_sample')), ' ', loc(r.coverage.note), ' ', h('a', { href: 'report.html?handle=' + p.username }, t('back_story'))) : null,
     h('div', { class: 'persona' }, h('div', { class: 'eyebrow' }, '// ' + (LANG === 'fr' ? 'ton profil' : 'your vibe')), h('div', { class: 't' }, loc(r.persona.title)), h('div', { class: 'tag' }, loc(r.persona.tagline))),
-    h('section', { class: 'storyzone' },
-      h('div', { class: 'storyframe' }, player),
-      h('div', { class: 'cardside' }, h('div', { class: 'eyebrow' }, '// story'), h('h2', null, t('story_player')), h('p', null, t('story_playerp')),
-        h('div', { class: 'actions' }, dlVid, postX, h('a', { class: 'btn ghost', href: 'report.html?handle=' + p.username + '&lang=' + LANG }, '↻ ' + t('s_watch_again'))))),
-    h('section', { class: 'cardzone' },
-      h('div', { class: 'cardscale' }, cardEl(r)),
-      h('div', { class: 'cardside' }, h('div', { class: 'eyebrow' }, '// share'), h('h2', null, t('yourcard')), h('p', null, t('cardp')), h('div', { class: 'actions' }, dlBtn, copy))),
+    h('section', { class: 'sharezone' },
+      h('div', { class: 'sharecol' },
+        h('div', { class: 'sharecap' }, h('div', { class: 'eyebrow' }, '// story'), h('h2', null, t('story_player'))),
+        h('div', { class: 'storyframe' }, player),
+        h('div', { class: 'actions' }, dlVid, postX, h('a', { class: 'btn ghost', href: 'report.html?handle=' + p.username + '&lang=' + LANG }, '↻ ' + t('s_watch_again')))),
+      h('div', { class: 'sharecol' },
+        h('div', { class: 'sharecap' }, h('div', { class: 'eyebrow' }, '// share'), h('h2', null, t('yourcard'))),
+        h('div', { class: 'cardscale' }, cardEl(r)),
+        h('div', { class: 'actions' }, dlBtn, copy))),
     secHead(t('stats'), t('statsp')),
     h('div', { class: 'tiles' }, r.key_stats.map((s) => h('div', { class: 'tile' }, h('div', { class: 'l' }, loc(s.label)), h('div', { class: 'v' }, fmtStat(s)), s.sub ? h('div', { class: 's' }, loc(s.sub)) : null))),
     secHead(t('circle'), t('circlep')),
@@ -100,7 +109,11 @@ async function load() {
   const res = await loadReport(handle); clearInterval(window.__tick);
   if (res.error) { STATE = 'error'; ERR = res.error.message; } else { REPORT = res.report; STATE = 'ready'; }
   render();
-  if (STATE === 'ready' && typeof xwPrepareReportPlayer === 'function') xwPrepareReportPlayer(REPORT.profile.username);
+  if (STATE === 'ready') {
+    scaleShareCards();
+    if (!window.__xwCardScale) { window.__xwCardScale = true; addEventListener('resize', scaleShareCards); }
+    if (typeof xwPrepareReportPlayer === 'function') xwPrepareReportPlayer(REPORT.profile.username);
+  }
   if (params.get('shot')) document.body.dataset.ready = '1';
 }
 load();
