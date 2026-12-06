@@ -10,11 +10,7 @@ const GRAD = {
   orbit: ['#050a2a', '#0f2a9a', '#06103a'], vibe: ['#a02bff', '#4a00e0', '#0a1fd0'], honest: ['#0fb49a', '#1479c8', '#2a2bc8'], final: ['#02040f', '#0b1a66', '#1a0a4a'],
 };
 const DARK = new Set(['posts', 'best', 'contact', 'comment']); // slides with dark text on bright backgrounds
-// Per-slide timing: dur = max(old pace * 1.2, entry animation length + 1.6 s hold). `entry` = ms until the last element has appeared.
-const HOLD = 1600;
-const ORBIT_STEP = 110; // ms between avatars popping in
-const ORBIT_ENTRY = (n) => 900 + Math.max(0, n - 1) * ORBIT_STEP + 600; // last avatar + its pop transition
-const T = (old, entry) => Math.max(Math.round(old * 1.2), entry + HOLD);
+// Slide timings are the original pace (pre-slowdown). The orbit slide gets +2 s so the circle can finish forming.
 const yearMode = () => R.coverage && R.coverage.mode === 'year';
 const monthName = (m, style = 'long') => new Intl.DateTimeFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { month: style, timeZone: 'UTC' }).format(new Date(Date.UTC(R.year || 2026, m - 1, 1)));
 const dayName = (iso) => new Intl.DateTimeFormat(LANG === 'fr' ? 'fr-CA' : 'en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
@@ -38,7 +34,7 @@ function buildSlides() {
   const yDays = Math.max(1, ((R.coverage && R.coverage.to ? new Date(R.coverage.to) : new Date()) - new Date(Date.UTC(y, 0, 1))) / 864e5);
   const postsStat = stat('posts'), likesStat = stat('likes'), viewsStat = stat('views');
   // 1 intro
-  S.push({ id: 'intro', dur: T(5000, 2000), build: () => slide('intro', 1, [
+  S.push({ id: 'intro', dur: 5000, build: () => slide('intro', 1, [
     h('div', { class: 'k a', style: d(0) }, `${y} · ${t('s_intro_k')}`),
     h('div', { class: 'ava pop', style: d(1) }, h('i'), h('i'), h('i'), h('img', { src: avatarSrc(p.avatar_url), alt: '' })),
     glitch(t('s_intro_t', y)),
@@ -46,14 +42,14 @@ function buildSlides() {
     h('div', { class: 'sub a', style: d(5) }, '@' + p.username + ' · ' + t('s_intro_s')),
     sample && R.coverage ? h('div', { class: 'chip warn a', style: d(7) }, '◌ ' + loc(R.coverage.note)) : null], 'intro') });
   // 2 posts
-  S.push({ id: 'posts', dur: T(5200, 1900), build: () => { const per = postsStat.value / (sample ? spanDays : yDays); return slide('posts', 2, [
+  S.push({ id: 'posts', dur: 5200, build: () => { const per = postsStat.value / (sample ? spanDays : yDays); return slide('posts', 2, [
     h('div', { class: 'k a' }, t('s_posts_a')),
     h('div', { class: 'big slam', style: d(1) }, count(postsStat.value)),
     h('div', { class: 'mid a', style: d(3) }, wide ? t('s_posts_b2', y) : t('s_posts_b', y, sample)),
     h('div', { class: 'sub a', style: d(5) }, wide ? t('s_posts_c2') : t('s_posts_c', per >= 10 ? Math.round(per) : per.toFixed(1))),
     sample && R.coverage ? h('div', { class: 'chip warn a', style: d(6) }, '◌ ' + (wide ? t('cov_sample2') : t('cov_sample'))) : null]); } });
   // 3 likes + views
-  S.push({ id: 'likes', dur: T(5600, 2400), build: () => slide('likes', 3, [
+  S.push({ id: 'likes', dur: 5600, build: () => slide('likes', 3, [
     h('div', { class: 'k a' }, loc(likesStat.label)),
     h('div', { class: 'big slam', style: d(1) }, count(likesStat.value)),
     h('div', { class: 'mid a', style: d(3) }, t('s_likes_b')),
@@ -62,7 +58,7 @@ function buildSlides() {
     h('div', { class: 'chip a', style: d(6) }, t('s_likes_c', (likesStat.value / Math.max(1, R.window.posts.count)).toFixed(1)))]) });
   // 4 best post
   const bp = R.best_posts.by_likes[0];
-  if (bp) S.push({ id: 'best', dur: T(6200, 2600), build: () => { const { text, had } = cleanText(bp.text); return slide('best', 4, [
+  if (bp) S.push({ id: 'best', dur: 6200, build: () => { const { text, had } = cleanText(bp.text); return slide('best', 4, [
     h('div', { class: 'k a' }, t('s_best_k')),
     h('div', { class: 'xpost pop', style: d(2) },
       h('div', { class: 'hd' }, h('img', { src: avatarSrc(p.avatar_url), alt: '' }), h('div', null, h('b', null, nm(p.name)), h('span', null, '@' + p.username + ' · ' + fmtDate(bp.created_at)))),
@@ -70,7 +66,7 @@ function buildSlides() {
       h('div', { class: 'mt' }, h('span', null, '♥ ', h('b', null, count(bp.metrics.likes, 'int', 1.1))), h('span', null, '◉ ', h('b', null, fmtNum(bp.metrics.views))), h('span', null, '↩ ', h('b', null, fmtNum(bp.metrics.replies))))),
     h('div', { class: 'sub a', style: d(8) }, `${fmtNum(bp.metrics.likes)} ${t('likes')} · ${fmtNum(bp.metrics.views)} ${t('views')}`)]); } });
   // 5 rhythm
-  S.push({ id: 'rhythm', dur: T(6800, 2400), build: () => {
+  S.push({ id: 'rhythm', dur: 6800, build: () => {
     let head, bars, labs, extra = [];
     if (R.monthly && R.best_month) {
       const mo = R.monthly, byLikes = R.best_month.basis === 'likes' && R.best_month.likes != null, max = Math.max(1, ...mo.map((m) => (byLikes ? m.likes : m.posts) || 0));
@@ -89,7 +85,7 @@ function buildSlides() {
     return slide('rhythm', 5, [...head, h('div', { class: 'a', style: d(4) }, h('div', { class: 'mbars' }, bars.map((b, i) => h('div', null, h('i', { class: b.top ? 'top' : '', 'data-h': Math.max(3, b.v * 100), style: `transition-delay:${0.5 + i * 0.07}s` })))), h('div', { class: 'mlab' }, labs.map((l) => h('span', null, l)))), ...extra]); } });
   // 6 top contact
   const c0 = R.top_contacts[0];
-  if (c0) S.push({ id: 'contact', dur: T(5600, 2500), build: () => slide('contact', 6, [
+  if (c0) S.push({ id: 'contact', dur: 5600, build: () => slide('contact', 6, [
     h('div', { class: 'k a' }, t('s_contact_k')),
     h('img', { class: 'pbig pop', style: d(1), src: avatarSrc(c0.avatar_url), alt: '' }),
     h('div', { class: 'huge slam', style: d(3) }, h('span', { class: 'glitch', 'data-text': nm(c0.name) }, nm(c0.name))),
@@ -98,28 +94,28 @@ function buildSlides() {
     h('div', { class: 'sub a', style: d(6) }, t('s_contact_b', fmtNum(c0.interactions)).replace(fmtNum(c0.interactions) + ' ', '')),
     c0.mentioned_you_back ? h('div', { class: 'chip a', style: d(7) }, t('s_contact_c', c0.mentioned_you_back)) : null], 'center-t') });
   // 7 podium
-  if (R.top_engagers.length >= 3) S.push({ id: 'fans', dur: T(6200, 2800), build: () => { const E = R.top_engagers.slice(0, 3), order = [1, 0, 2], max = E[0].mentions_of_you; return slide('fans', 7, [
+  if (R.top_engagers.length >= 3) S.push({ id: 'fans', dur: 6200, build: () => { const E = R.top_engagers.slice(0, 3), order = [1, 0, 2], max = E[0].mentions_of_you; return slide('fans', 7, [
     h('div', { class: 'k a' }, t('s_fans_k')),
     h('div', { class: 'podium' }, order.map((i, k) => { const e = E[i]; const hh = 24 + 44 * (e.mentions_of_you / max); return h('div', { class: 'col a' + (i === 0 ? ' f' : ''), style: d(2 + (i === 0 ? 3 : i === 1 ? 1 : 2)).replace('--d:', '--d:') },
       h('img', { src: avatarSrc(e.avatar_url), alt: '' }), h('div', { class: 'nm' }, '@' + e.username), h('div', { class: 'blk', 'data-h': hh, style: `transition-delay:${0.9 + (2 - i) * 0.45}s;color:${i === 0 ? '#e0207a' : '#2a0a24'}` }, h('b', null, i + 1 === 1 ? '1' : String(i + 1)), h('span', null, `${fmtNum(e.mentions_of_you)} ${t('s_fans_b')}`))); }))]); } });
   // 8 best comment
   const bc = R.best_comments[0];
-  if (bc) S.push({ id: 'comment', dur: T(6200, 1600), build: () => { const q = cleanText(bc.text).text.replace(/^(@\w+\s+)+/, '') || '…'; return slide('comment', 8, [
+  if (bc) S.push({ id: 'comment', dur: 6200, build: () => { const q = cleanText(bc.text).text.replace(/^(@\w+\s+)+/, '') || '…'; return slide('comment', 8, [
     h('div', { class: 'k a' }, t('s_comment_k')),
     h('div', { class: 'bubble pop', style: d(2) }, '“' + q + '”'),
     h('div', { class: 'byline a', style: d(5) }, h('img', { src: avatarSrc(bc.author.avatar_url), alt: '' }), h('div', null, h('b', null, nm(bc.author.name)), h('span', null, '@' + bc.author.username + ' · ' + fmtNum(bc.metrics.likes) + ' ' + t('likes'))))]); } });
   // 9 orbit
   const members = R.interaction_circle.rings.reduce((a, r) => a + r.members.length, 0);
-  S.push({ id: 'orbit', dur: ORBIT_ENTRY(members) + 2500, build: () => { const el = circleEl(R.interaction_circle.rings, p.avatar_url); return slide('orbit', 9, [
+  S.push({ id: 'orbit', dur: 8800, build: () => { const el = circleEl(R.interaction_circle.rings, p.avatar_url); return slide('orbit', 9, [
     h('div', { class: 'k a' }, t('s_orbit_k')), h('div', { class: 'huge a', style: d(1) }, h('span', { class: 'glitch', 'data-text': t('s_orbit_k') }, t('s_orbit_k'))),
     h('div', { class: 'orbit', 'data-orbit': 1 }, el), h('div', { class: 'sub a', style: d(9) + ';text-align:center;align-self:center' }, t('s_orbit_b', members))]); } });
   // 10 vibe
-  S.push({ id: 'vibe', dur: T(6000, 1500), build: () => slide('vibe', 10, [
+  S.push({ id: 'vibe', dur: 6000, build: () => slide('vibe', 10, [
     h('div', { class: 'k a' }, t('s_vibe_k')), glitch(loc(R.persona.title), 'huge'),
     h('div', { class: 'mid a', style: d(4) + ';font-weight:500;font-size:calc(var(--u)*27px)' }, loc(R.persona.tagline))]) });
   // 11 honest
   const A = R.analysis;
-  S.push({ id: 'honest', dur: Math.min(9500, T(8600, 1800)), build: () => slide('honest', 11, [
+  S.push({ id: 'honest', dur: 9500, build: () => slide('honest', 11, [
     h('div', { class: 'k a' }, t('s_honest_k')),
     ...A.what_works.slice(0, 2).map((x, i) => h('div', { class: 'pt a', style: d(2 + i * 2) }, h('small', null, t('works')), loc(x))),
     A.what_to_try[0] ? h('div', { class: 'pt try a', style: d(6) }, h('small', null, t('s_try')), loc(A.what_to_try[0])) : null]) });
@@ -151,7 +147,7 @@ function runReveals(root) {
   if (orb) {
     const rings = [...orb.querySelectorAll('.ring')], ms = [...orb.querySelectorAll('.m')], ctr = orb.querySelector('.ctr'), svg = orb.querySelector('svg');
     setTimeout(() => ctr.classList.add('on'), 300); rings.forEach((r, i) => setTimeout(() => r.classList.add('on'), 600 + i * 300)); setTimeout(() => svg.classList.add('on'), 900);
-    ms.forEach((m, i) => setTimeout(() => m.classList.add('on'), 900 + i * ORBIT_STEP));
+    ms.forEach((m, i) => setTimeout(() => m.classList.add('on'), 900 + i * 110));
   }
 }
 function chrome() {
