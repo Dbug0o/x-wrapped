@@ -34,6 +34,7 @@ function buildSlides() {
   const p = R.profile, S = [];
   const sample = !yearMode(), y = R.year || new Date().getFullYear();
   const wp = R.window.posts, spanDays = Math.max(1, (new Date(wp.to) - new Date(wp.from)) / 864e5);
+  const wide = sample && spanDays > 200; // a sample of days spread over the whole year (not a recent window)
   const yDays = Math.max(1, ((R.coverage && R.coverage.to ? new Date(R.coverage.to) : new Date()) - new Date(Date.UTC(y, 0, 1))) / 864e5);
   const postsStat = stat('posts'), likesStat = stat('likes'), viewsStat = stat('views');
   // 1 intro
@@ -48,9 +49,9 @@ function buildSlides() {
   S.push({ id: 'posts', dur: T(5200, 1900), build: () => { const per = postsStat.value / (sample ? spanDays : yDays); return slide('posts', 2, [
     h('div', { class: 'k a' }, t('s_posts_a')),
     h('div', { class: 'big slam', style: d(1) }, count(postsStat.value)),
-    h('div', { class: 'mid a', style: d(3) }, t('s_posts_b', y, sample)),
-    h('div', { class: 'sub a', style: d(5) }, t('s_posts_c', per >= 10 ? Math.round(per) : per.toFixed(1))),
-    sample && R.coverage ? h('div', { class: 'chip warn a', style: d(6) }, '◌ ' + t('cov_sample')) : null]); } });
+    h('div', { class: 'mid a', style: d(3) }, wide ? t('s_posts_b2', y) : t('s_posts_b', y, sample)),
+    h('div', { class: 'sub a', style: d(5) }, wide ? t('s_posts_c2') : t('s_posts_c', per >= 10 ? Math.round(per) : per.toFixed(1))),
+    sample && R.coverage ? h('div', { class: 'chip warn a', style: d(6) }, '◌ ' + (wide ? t('cov_sample2') : t('cov_sample'))) : null]); } });
   // 3 likes + views
   S.push({ id: 'likes', dur: T(5600, 2400), build: () => slide('likes', 3, [
     h('div', { class: 'k a' }, loc(likesStat.label)),
@@ -72,11 +73,12 @@ function buildSlides() {
   S.push({ id: 'rhythm', dur: T(6800, 2400), build: () => {
     let head, bars, labs, extra = [];
     if (R.monthly && R.best_month) {
-      const mo = R.monthly, max = Math.max(1, ...mo.map((m) => m.posts));
+      const mo = R.monthly, byLikes = R.best_month.basis === 'likes' && R.best_month.likes != null, max = Math.max(1, ...mo.map((m) => (byLikes ? m.likes : m.posts) || 0));
       head = [h('div', { class: 'k a' }, t('s_month_k')), h('div', { class: 'big m slam', style: d(1) }, h('span', { class: 'glitch', 'data-text': monthName(R.best_month.month).toUpperCase() }, monthName(R.best_month.month).toUpperCase())),
-        h('div', { class: 'mid a', style: d(3) }, count(R.best_month.posts), ' ' + t('s_month_b'))];
-      bars = mo.map((m) => ({ v: m.posts / max, top: m.month === R.best_month.month })); labs = mo.map((m) => monthName(m.month, 'narrow'));
+        h('div', { class: 'mid a', style: d(3) }, count(byLikes ? R.best_month.likes : R.best_month.posts), ' ' + (byLikes ? t('likes') : t('s_month_b')))];
+      bars = mo.map((m) => ({ v: (byLikes ? m.likes : m.posts) / max, top: m.month === R.best_month.month })); labs = mo.map((m) => monthName(m.month, 'narrow'));
       if (R.streak) extra.push(h('div', { class: 'chip a', style: d(9) }, '🔥 ' + t('s_streak', R.streak.days)));
+      if (wide) extra.push(h('div', { class: 'chip warn a', style: d(9) }, '◌ ' + t('s_sample_hint2')));
     } else {
       const days = R.activity.by_day, bd = R.activity.busiest_day || days.reduce((a, b) => (b.posts > a.posts ? b : a), days[0]); const max = Math.max(1, ...days.map((x) => x.posts));
       head = [h('div', { class: 'k a' }, t('s_day_k')), h('div', { class: 'big m slam', style: d(1) }, h('span', { class: 'glitch', 'data-text': dayName(bd.date).toUpperCase() }, dayName(bd.date).toUpperCase())),

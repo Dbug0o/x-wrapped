@@ -26,7 +26,8 @@ function cardEl(r) {
   const p = r.profile, eng = r.top_engagers[0], con = r.top_contacts[0];
   const mini = r.interaction_circle.rings.slice(0, 2);
   const bits = Array.from({ length: 6 }, (_, i) => Array.from({ length: 44 }, (_, j) => ((i * 7 + j * 13 + p.username.length * 5) % 3 ? '1' : '0')).join(''));
-  const tile = (s, label) => h('div', null, h('small', null, label), h('b', null, s ? fmtStat(s) : '—'));
+  const wide = r.coverage && r.coverage.mode === 'sample' && (new Date(r.window.posts.to) - new Date(r.window.posts.from)) / 864e5 > 200; // sampled year
+  const tile = (s, label) => h('div', null, h('small', null, label + (wide && s && s.id !== 'engagement' ? (LANG === 'fr' ? ' · échantillon' : ' · sample') : '')), h('b', null, s ? fmtStat(s) : '—'));
   return h('div', { class: 'card', id: 'card' },
     h('div', { class: 'bin' }, bits.map((b) => h('div', null, b))),
     h('div', { class: 'top' }, h('b', null, 'X WRAPPED ' + (r.year || '')), h('span', null, (r.coverage && r.coverage.mode === 'year' ? String(r.year) : `${fmtDate(r.window.posts.from)} → ${fmtDate(r.window.posts.to)}`))),

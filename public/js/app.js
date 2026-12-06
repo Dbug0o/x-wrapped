@@ -62,14 +62,14 @@ const UI = {
   },
 };
 
-Object.assign(UI.en, { cov_year: 'Full year recap', cov_sample: 'Sample window', back_story: 'Replay the story →', monthly: 'Month by month', monthlyp: 'Posts per month (exact counts).',
+Object.assign(UI.en, { cov_sample2: 'Sampled year', s_posts_b2: (y) => `posts analyzed across ${y}`, s_posts_c2: 'Read from a sample of days spread over the whole year.', s_sample_hint2: 'Counted on sampled days across the year.', cov_year: 'Full year recap', cov_sample: 'Sample window', back_story: 'Replay the story →', monthly: 'Month by month', monthlyp: 'Posts per month (exact counts).',
   s_intro_k: 'WRAPPED', s_intro_t: (y) => `Your ${y} on X`, s_intro_s: "Let's see what you did.", s_posts_a: 'You posted', s_posts_b: (y, s) => (s ? 'times in this sample window' : `times in ${y}`), s_posts_c: (x) => `That is about ${x} a day. Pure energy.`,
   s_likes_a: 'Your posts got', s_likes_a2: 'Your top posts got', s_likes_b: 'likes', s_views: (v) => `and ${v} views`, s_likes_c: (x) => `About ${x} likes per post.`,
   s_best_k: 'Your top moment', s_month_k: 'Your best month', s_day_k: 'Your busiest day', s_month_b: 'posts', s_streak: (d) => `Longest streak: ${d} days in a row`, s_sample_hint: 'Sample window. The live version shows all 12 months.',
   s_contact_k: 'Your number one person', s_contact_b: (n) => `${n} replies and mentions from you`, s_contact_c: (m) => `and they wrote back ${m} times`,
   s_fans_k: 'Your biggest fans', s_fans_b: 'mentions', s_comment_k: 'Best comment you got', s_orbit_k: 'Your orbit', s_orbit_b: (n) => `${n} people in your closest circles`,
   s_vibe_k: 'Your vibe', s_honest_k: 'The honest part', s_try: 'Try this', s_wrap_k: "That's a wrap", s_replay: 'Replay', s_full: 'See the full report', tap: 'Tap to go on', paused: 'Paused' });
-Object.assign(UI.fr, { cov_year: "Bilan de l'année complète", cov_sample: "Fenêtre d'exemple", back_story: "Revoir l'histoire →", monthly: 'Mois par mois', monthlyp: 'Posts par mois (comptes exacts).',
+Object.assign(UI.fr, { cov_sample2: 'Année échantillonnée', s_posts_b2: (y) => `posts analysés en ${y}`, s_posts_c2: "Lus sur un échantillon de jours répartis sur toute l'année.", s_sample_hint2: "Compté sur des jours échantillonnés dans l'année.", cov_year: "Bilan de l'année complète", cov_sample: "Fenêtre d'exemple", back_story: "Revoir l'histoire →", monthly: 'Mois par mois', monthlyp: 'Posts par mois (comptes exacts).',
   s_intro_k: 'WRAPPED', s_intro_t: (y) => `Ton ${y} sur X`, s_intro_s: "Voyons ce que t'as fait.", s_posts_a: 'Tu as publié', s_posts_b: (y, s) => (s ? "fois dans cette fenêtre d'exemple" : `fois en ${y}`), s_posts_c: (x) => `Ça fait environ ${x} par jour. De l'énergie pure.`,
   s_likes_a: 'Tes posts ont reçu', s_likes_a2: 'Tes meilleurs posts ont reçu', s_likes_b: "j'aime", s_views: (v) => `et ${v} vues`, s_likes_c: (x) => `Environ ${x} j'aime par post.`,
   s_best_k: 'Ton grand moment', s_month_k: 'Ton meilleur mois', s_day_k: 'Ta journée la plus active', s_month_b: 'posts', s_streak: (d) => `Plus longue série : ${d} jours d'affilée`, s_sample_hint: "Fenêtre d'exemple. La version en ligne montre les 12 mois.",
