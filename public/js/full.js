@@ -1,3 +1,4 @@
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const handle = (params.get('handle') || '').replace(/^@/, '');
 let REPORT = null, STATE = 'loading', ERR = null;
 
@@ -35,9 +36,9 @@ function scaleShareCards() {
 // ---------- page ----------
 function render() {
   const app = document.getElementById('app'); app.replaceChildren();
-  app.append(h('div', { class: 'nav' }, h('a', { class: 'logo', href: './' }, h('i', null, '✦'), h('span', null, 'X ', h('b', null, 'Wrapped'))), langSwitch(render)));
-  if (STATE === 'loading') return loading(app);
-  if (STATE === 'error') return errorView(app);
+  const nav = h('div', { class: 'nav' }, h('a', { class: 'logo', href: './' }, h('i', null, '✦'), h('span', null, 'X ', h('b', null, 'Wrapped'))), langSwitch(render));
+  if (STATE === 'loading') { app.append(nav); return loading(app); }
+  if (STATE === 'error') { app.append(nav); return errorView(app); }
   const r = REPORT, p = r.profile; document.title = `@${p.username} · X Wrapped`;
   const tabs = { by_likes: t('by_likes'), by_views: t('by_views'), by_replies: t('by_replies') };
   const postsBox = h('div'); let tab = 'by_likes';
@@ -53,13 +54,18 @@ function render() {
   const circleLegend = ['both', 'out', 'in'].map((d) => h('div', { class: 'it', style: `--c:${DIR[d]}` }, h('span', { class: 'dot' }), h('div', null, h('b', null, t('lg_' + d)), h('span', null, t('lg_' + d + '_d')))));
   const a = r.analysis;
   const list = (items, c) => h('ul', { style: `--c:${c}` }, items.map((x) => h('li', null, loc(x))));
+  const goShare = () => document.querySelector('.sharezone')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   app.append(
-    h('div', { class: 'rhead' }, h('img', { class: 'pic', src: avatarSrc(p.avatar_url), alt: '' }),
-      h('div', { class: 'grow' }, h('h1', null, nm(p.name)), h('div', { class: 'meta' }, `@${p.username} · ${fmtNum(p.followers)} followers`),
-        h('div', { class: 'meta' }, `${t('window')} ${fmtNum(w.posts.count)} ${t('posts_w')} + ${fmtNum(w.mentions.count)} ${t('mentions_w')} · ${fmtDate(w.posts.from)} ${t('to')} ${fmtDate(w.posts.to)} · ${t('utc')}`)),
-      h('a', { class: 'btn ghost', href: './' }, t('back'))),
-    r.coverage ? h('div', { class: 'covr ' + r.coverage.mode }, h('b', null, r.coverage.mode === 'year' ? '● ' + t('cov_year') : '◌ ' + t('cov_sample')), ' ', loc(r.coverage.note), ' ', h('a', { href: 'report.html?handle=' + p.username }, t('back_story'))) : null,
-    h('div', { class: 'persona' }, h('div', { class: 'eyebrow' }, '// ' + (LANG === 'fr' ? 'ton profil' : 'your vibe')), h('div', { class: 't' }, loc(r.persona.title)), h('div', { class: 'tag' }, loc(r.persona.tagline))),
+    h('div', { class: 'report-hero' },
+      nav,
+      h('div', { class: 'report-hero-body' },
+        h('div', { class: 'rhead' }, h('img', { class: 'pic', src: avatarSrc(p.avatar_url), alt: '' }),
+          h('div', { class: 'grow' }, h('h1', null, nm(p.name)), h('div', { class: 'meta' }, `@${p.username} · ${fmtNum(p.followers)} followers`),
+            h('div', { class: 'meta' }, `${t('window')} ${fmtNum(w.posts.count)} ${t('posts_w')} + ${fmtNum(w.mentions.count)} ${t('mentions_w')} · ${fmtDate(w.posts.from)} ${t('to')} ${fmtDate(w.posts.to)} · ${t('utc')}`)),
+          h('a', { class: 'btn ghost', href: './' }, t('back'))),
+        r.coverage ? h('div', { class: 'covr ' + r.coverage.mode }, h('b', null, r.coverage.mode === 'year' ? '● ' + t('cov_year') : '◌ ' + t('cov_sample')), ' ', loc(r.coverage.note), ' ', h('a', { href: 'report.html?handle=' + p.username }, t('back_story'))) : null,
+        h('div', { class: 'persona' }, h('div', { class: 'eyebrow' }, '// ' + (LANG === 'fr' ? 'ton profil' : 'your vibe')), h('div', { class: 't' }, loc(r.persona.title)), h('div', { class: 'tag' }, loc(r.persona.tagline)))),
+      h('button', { class: 'scrolldown', type: 'button', onclick: goShare }, h('span', null, t('scroll_hint')), h('span', { class: 'chev', 'aria-hidden': 'true' }, '↓'))),
     h('section', { class: 'sharezone' },
       h('div', { class: 'sharecol' },
         h('div', { class: 'sharecap' }, h('div', { class: 'eyebrow' }, '// story'), h('h2', null, t('story_player'))),
@@ -113,6 +119,7 @@ async function load() {
     scaleShareCards();
     if (!window.__xwCardScale) { window.__xwCardScale = true; addEventListener('resize', scaleShareCards); }
     if (typeof xwPrepareReportPlayer === 'function') xwPrepareReportPlayer(REPORT.profile.username);
+    if (!location.hash && !window.__xwDidTop) { window.__xwDidTop = true; scrollTo(0, 0); }
   }
   if (params.get('shot')) document.body.dataset.ready = '1';
 }
