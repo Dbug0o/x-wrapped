@@ -211,12 +211,56 @@ a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 .finder{display:grid;grid-template-columns:auto minmax(0,1fr);width:100%;max-width:100%;align-items:center}
 .finder .btn{grid-column:1/-1;width:100%;justify-content:center}
 }
-.scrolldown{display:none}
+.scrolldown,.report-hero-desk{display:none}
 @media(min-width:901px){
+body:has(.report-hero) .wrap{max-width:1280px}
 html{scroll-snap-type:y proximity}
 .report-hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;scroll-snap-align:start}
-.report-hero-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 0 12px}
-.scrolldown{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;margin:0 0 28px;padding:8px 14px;border:0;background:transparent;color:var(--muted);font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.report-hero-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0 0;min-height:0}
+.report-hero-classic{display:none}
+.report-hero-desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);gap:28px 48px;align-items:center;width:100%;min-width:0}
+.report-hero-copy h1{font-size:clamp(36px,4.8vw,72px);line-height:.98;margin:16px 0 16px;letter-spacing:-.03em}
+.report-hero-copy h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--blue) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.report-id{display:flex;gap:14px;align-items:center;margin:14px 0 4px}
+.report-id .pic{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--blue);box-shadow:var(--glow);flex:none}
+.report-id .nm{font-weight:700;font-size:22px;letter-spacing:-.02em}
+.report-id .meta{color:var(--muted);font:500 13px var(--mono)}
+.report-hero-copy .lead{font-size:18px;color:#b8c4ee;max-width:36em;margin:0 0 14px}
+.hero-note{font:500 12px var(--mono);color:var(--muted);margin:0 0 20px;max-width:36em;line-height:1.45}
+.hero-note.sample{color:#e6c86a}.hero-note.sample b{color:#ffd400}.hero-note.year b{color:#7dffb5}
+.report-hero-copy .actions{display:flex;flex-wrap:wrap;gap:10px}
+.report-hero-visual{min-width:0}
+.report-mock{width:100%;max-width:440px}
+.report-mock .av{object-fit:cover;border:2px solid var(--blue);box-shadow:var(--glow);background:#0b1230}
+.report-mock .who{display:flex;flex-direction:column;gap:3px;min-width:0}
+.report-mock .who b{font:700 16px var(--sans);color:var(--text);letter-spacing:-.02em}
+.report-mock .who span{font:500 12px var(--mono);color:var(--muted)}
+.report-mock .mock-circle{position:relative;height:190px}
+.report-mock .circle{width:190px;height:190px;margin:0 auto}
+.scrolldown{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;margin:8px 0 22px;padding:8px 14px;border:0;background:transparent;color:var(--muted);font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+@media(min-width:901px) and (max-height:800px){
+.report-hero-copy h1{font-size:clamp(32px,4.2vw,52px);margin:10px 0 12px}
+.report-id{margin:8px 0 2px}
+.report-id .pic{width:58px;height:58px}
+.report-mock{max-width:400px}
+.report-mock .tile{height:68px}
+.report-mock .mock-circle{height:160px}
+.report-mock .circle{width:160px;height:160px}
+.scrolldown{margin:4px 0 16px}
+}
+@media(min-width:901px) and (min-height:900px){
+body:has(.report-hero) .wrap{max-width:1400px}
+.report-hero-copy h1{font-size:clamp(48px,4.4vw,80px)}
+.report-id .pic{width:80px;height:80px}
+.report-id .nm{font-size:26px}
+.report-hero-copy .lead{font-size:20px}
+.report-mock{max-width:480px}
+.report-mock .tile{height:84px}
+.report-mock .tile b{font-size:30px}
+.report-mock .mock-circle{height:210px}
+.report-mock .circle{width:210px;height:210px}
+}
+
 .scrolldown:hover{color:var(--cyan);text-decoration:none}
 .scrolldown .chev{display:inline-block;font-size:16px;animation:scrolldown-nudge 2.2s ease-in-out infinite}
 @keyframes scrolldown-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
