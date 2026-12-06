@@ -12,7 +12,7 @@ const PUB = path.join(__dirname, 'public');
 const ajv = new Ajv({ allErrors: false, strict: false });
 addFormats(ajv);
 const validate = ajv.compile(JSON.parse(fs.readFileSync(path.join(__dirname, 'report_schema.json'), 'utf8')));
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const cache = new Map(); // handle -> {t, report}   (24h)
 const hits = new Map();  // ip -> [timestamps]
 

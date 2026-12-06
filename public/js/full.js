@@ -39,6 +39,9 @@ function render() {
   drawPosts();
   const dlBtn = h('button', { class: 'btn', onclick: () => downloadCard(dlBtn, p.username) }, h('span', null, '⬇ '), h('span', { class: 'lbl' }, t('dl')));
   const copy = h('button', { class: 'btn ghost', onclick: () => { navigator.clipboard?.writeText(location.href); copy.textContent = t('copied'); setTimeout(() => (copy.textContent = t('copy')), 1400); } }, t('copy'));
+  const dlVid = h('button', { class: 'btn', 'data-xw-dlvideo': '1', onclick: () => downloadStoryVideo(dlVid) }, h('span', null, '⬇ '), h('span', { class: 'lbl' }, t('dl_video')));
+  const postX = h('button', { class: 'btn ghost', 'data-xw-postx': '1', onclick: () => postStoryToX(postX) }, h('span', { class: 'lbl' }, t('share_x')));
+  const player = h('div', { class: 'storyplayer', 'data-xw-player': '1', 'data-handle': p.username });
   const w = r.window;
   const circleLegend = ['both', 'out', 'in'].map((d) => h('div', { class: 'it', style: `--c:${DIR[d]}` }, h('span', { class: 'dot' }), h('div', null, h('b', null, t('lg_' + d)), h('span', null, t('lg_' + d + '_d')))));
   const a = r.analysis;
@@ -50,6 +53,10 @@ function render() {
       h('a', { class: 'btn ghost', href: './' }, t('back'))),
     r.coverage ? h('div', { class: 'covr ' + r.coverage.mode }, h('b', null, r.coverage.mode === 'year' ? '● ' + t('cov_year') : '◌ ' + t('cov_sample')), ' ', loc(r.coverage.note), ' ', h('a', { href: 'report.html?handle=' + p.username }, t('back_story'))) : null,
     h('div', { class: 'persona' }, h('div', { class: 'eyebrow' }, '// ' + (LANG === 'fr' ? 'ton profil' : 'your vibe')), h('div', { class: 't' }, loc(r.persona.title)), h('div', { class: 'tag' }, loc(r.persona.tagline))),
+    h('section', { class: 'storyzone' },
+      h('div', { class: 'storyframe' }, player),
+      h('div', { class: 'cardside' }, h('div', { class: 'eyebrow' }, '// story'), h('h2', null, t('story_player')), h('p', null, t('story_playerp')),
+        h('div', { class: 'actions' }, dlVid, postX, h('a', { class: 'btn ghost', href: 'report.html?handle=' + p.username + '&lang=' + LANG }, '↻ ' + t('s_watch_again'))))),
     h('section', { class: 'cardzone' },
       h('div', { class: 'cardscale' }, cardEl(r)),
       h('div', { class: 'cardside' }, h('div', { class: 'eyebrow' }, '// share'), h('h2', null, t('yourcard')), h('p', null, t('cardp')), h('div', { class: 'actions' }, dlBtn, copy))),
@@ -93,6 +100,7 @@ async function load() {
   const res = await loadReport(handle); clearInterval(window.__tick);
   if (res.error) { STATE = 'error'; ERR = res.error.message; } else { REPORT = res.report; STATE = 'ready'; }
   render();
+  if (STATE === 'ready' && typeof xwPrepareReportPlayer === 'function') xwPrepareReportPlayer(REPORT.profile.username);
   if (params.get('shot')) document.body.dataset.ready = '1';
 }
 load();

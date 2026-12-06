@@ -124,8 +124,9 @@ function buildSlides() {
     h('div', { class: 'k a' }, `${y} · ${t('s_wrap_k')}`),
     h('div', { class: 'cardfit pop', style: d(1) }, cardEl(R)),
     h('div', { class: 'btns a', style: d(4) },
-      h('button', { class: 'btn', id: 'dlbtn', onclick: (e) => { e.stopPropagation(); downloadCard(e.currentTarget, p.username); } }, h('span', null, '⬇ '), h('span', { class: 'lbl' }, t('dl'))),
-      h('button', { class: 'btn ghost', onclick: (e) => { e.stopPropagation(); go(0); } }, '↻ ' + t('s_replay')),
+      h('button', { class: 'btn', 'data-xw-dlvideo': '1', onclick: (e) => { e.stopPropagation(); downloadStoryVideo(e.currentTarget); } }, h('span', null, '⬇ '), h('span', { class: 'lbl' }, t('dl_video'))),
+      h('button', { class: 'btn ghost', 'data-xw-postx': '1', onclick: (e) => { e.stopPropagation(); postStoryToX(e.currentTarget); } }, h('span', { class: 'lbl' }, t('share_x'))),
+      h('button', { class: 'btn ghost', onclick: (e) => { e.stopPropagation(); go(0); } }, '↻ ' + t('s_watch_again')),
       h('a', { class: 'btn ghost', href: 'full.html?handle=' + p.username + '&lang=' + LANG, onclick: (e) => e.stopPropagation() }, t('s_full') + ' →'))], 'final') });
   return S;
 }
@@ -167,12 +168,16 @@ function enter(i, keepTime) {
   if (idx < slides.length - 1 && !el.querySelector('.taphint')) stage.append(h('div', { class: 'taphint' }, t('tap')));
   else stage.querySelectorAll('.taphint').forEach((e) => e.remove());
   animateCounts(el); bars();
+  if (slides[idx] && slides[idx].id === 'final' && typeof xwRefreshVideoButtons === 'function') queueMicrotask(xwRefreshVideoButtons);
   // hold the clock and the avatar pop-ins until this slide's images are loaded (max 3 s), so nothing is cut short on slow connections
   const token = ++enterToken, imgs = [...el.querySelectorAll('img')].filter((i) => !i.complete);
   if (!imgs.length) { slideReady = true; runReveals(el); }
   else { slideReady = false; Promise.race([Promise.all(imgs.map((i) => new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))), new Promise((r) => setTimeout(r, 3000))]).then(() => { if (token !== enterToken) return; slideReady = true; runReveals(el); }); }
 }
-function go(i) { stage.querySelectorAll('.taphint').forEach((e) => e.remove()); enter(i); }
+function go(i) {
+  if (window.__xwRecording && slides[idx] && slides[idx].id === 'final' && i !== idx) return;
+  stage.querySelectorAll('.taphint').forEach((e) => e.remove()); enter(i);
+}
 const next = () => go(Math.min(slides.length - 1, idx + 1)), prev = () => go(Math.max(0, idx - 1));
 function loop(now) {
   if (!last) last = now; const dt = now - last; last = now;
@@ -199,5 +204,7 @@ async function start() {
   const startAt = +(params.get('slide') || 0); enter(startAt);
   if (params.get('pause')) { paused = true; stage.classList.add('paused'); }
   if (params.get('shot')) document.body.classList.add('shot'); document.body.dataset.ready = '1'; raf = requestAnimationFrame(loop);
+  if (!params.get('shot') && !params.get('norecord') && startAt === 0 && typeof xwStartBackgroundRecord === 'function') xwStartBackgroundRecord();
+  if (slides[idx] && slides[idx].id === 'final' && typeof xwRefreshVideoButtons === 'function') queueMicrotask(xwRefreshVideoButtons);
 }
 start();
